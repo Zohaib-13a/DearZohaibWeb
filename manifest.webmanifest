@@ -1,0 +1,17 @@
+{
+  "name": "DearZohaib — Mobile Apps, Android Systems & Digital Growth",
+  "short_name": "DearZohaib",
+  "description": "Muhammad Zohaib (DearZohaib.com) — Native Android apps in Kotlin & Jetpack Compose, React Native & Expo apps, non-rooted Shizuku/Termux automation, and password-free social growth.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08080a",
+  "theme_color": "#08080a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2308080a'/%3E%3Crect x='8' y='8' width='176' height='176' rx='38' fill='none' stroke='%23ffffff' stroke-opacity='.24' stroke-width='4'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='78' fill='%23ffffff'%3EDZ%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

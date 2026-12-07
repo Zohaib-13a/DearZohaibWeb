@@ -1,5 +1,6 @@
 /**
- * DearZohaib — Centralized Brand, Dual Dark/Light Palette Studio, Contact & Repository Config
+ * DearZohaib v3.0 — Centralized Brand, Dual Dark/Light Palette Studio,
+ * Project Deep-Dives, Quick Brief Builder & Repository Config
  * Founder: Muhammad Zohaib (https://dearzohaib.com)
  */
 window.SITE_CONFIG = {
@@ -12,7 +13,6 @@ window.SITE_CONFIG = {
   tagline: "Design. Build. Grow.",
   copyrightYear: "2026",
 
-  // Default Theme & Mode (persisted in localStorage)
   defaultPalette: "obsidian-mono",
   defaultMode: "dark",
 
@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
       id: "obsidian-mono",
       name: "Obsidian Mono",
       tagline: "Titanium carbon & platinum",
-      swatches: { dark: ["#09090c", "#f4f4f6"], light: ["#f4f5f7", "#18181b"] },
+      swatches: { dark: ["#08080a", "#f4f4f6"], light: ["#f3f5f8", "#18181b"] },
       canvas: {
         dark: {
           bg: "#070709", globeTop: "#25252e", globeBot: "#0d0d12", atmo: "rgba(255,255,255,.22)",
@@ -50,7 +50,7 @@ window.SITE_CONFIG = {
       id: "midnight-sapphire",
       name: "Midnight Sapphire",
       tagline: "Abyssal navy & electric sky",
-      swatches: { dark: ["#060c18", "#38bdf8"], light: ["#f0f6fc", "#0284c7"] },
+      swatches: { dark: ["#060b14", "#38bdf8"], light: ["#eff6fc", "#0284c7"] },
       canvas: {
         dark: {
           bg: "#050a14", globeTop: "#142642", globeBot: "#081020", atmo: "rgba(56,189,248,.28)",
@@ -78,7 +78,7 @@ window.SITE_CONFIG = {
       id: "emerald-cyber",
       name: "Emerald Cyber",
       tagline: "Deep pine & terminal jade",
-      swatches: { dark: ["#050e0a", "#34d399"], light: ["#eff8f4", "#059669"] },
+      swatches: { dark: ["#050d0a", "#34d399"], light: ["#eef8f3", "#059669"] },
       canvas: {
         dark: {
           bg: "#040b08", globeTop: "#112e23", globeBot: "#07140f", atmo: "rgba(52,211,153,.28)",
@@ -106,7 +106,7 @@ window.SITE_CONFIG = {
       id: "champagne-noir",
       name: "Champagne Noir",
       tagline: "Espresso onyx & warm gold",
-      swatches: { dark: ["#110d0a", "#e0bd7d"], light: ["#f8f3eb", "#b47822"] },
+      swatches: { dark: ["#100c09", "#e0bd7d"], light: ["#f8f3eb", "#b47822"] },
       canvas: {
         dark: {
           bg: "#0c0907", globeTop: "#332519", globeBot: "#15100b", atmo: "rgba(224,189,125,.28)",
@@ -134,7 +134,7 @@ window.SITE_CONFIG = {
       id: "royal-amethyst",
       name: "Royal Amethyst",
       tagline: "Midnight plum & iris glow",
-      swatches: { dark: ["#0b0815", "#a78bfa"], light: ["#f4f1fb", "#7c3aed"] },
+      swatches: { dark: ["#0a0714", "#a78bfa"], light: ["#f4f1fb", "#7c3aed"] },
       canvas: {
         dark: {
           bg: "#080610", globeTop: "#271b45", globeBot: "#100b1e", atmo: "rgba(167,139,250,.28)",
@@ -162,7 +162,7 @@ window.SITE_CONFIG = {
       id: "crimson-velvet",
       name: "Crimson Velvet",
       tagline: "Garnet noir & coral rose",
-      swatches: { dark: ["#12090d", "#fb7185"], light: ["#fbf2f4", "#e11d48"] },
+      swatches: { dark: ["#12080c", "#fb7185"], light: ["#fbf2f4", "#e11d48"] },
       canvas: {
         dark: {
           bg: "#0e070a", globeTop: "#3b1925", globeBot: "#170a0f", atmo: "rgba(251,113,133,.28)",
@@ -188,7 +188,6 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Live Contact & Platform Channels
   contact: {
     whatsappDisplay: "+92 322 0237600",
     whatsappNumber: "923220237600",
@@ -206,7 +205,6 @@ window.SITE_CONFIG = {
     storefrontUrl: "https://premiumphones.pk"
   },
 
-  // Base Location & 3D Globe Telemetry
   location: {
     eyebrow: "Based in Pakistan · Serving Clients Globally",
     title: "Liaquatpur, Punjab",
@@ -227,6 +225,20 @@ window.SITE_CONFIG = {
   studio: {
     liveBanner: "Clean code. Liquid glass. Real growth.",
     availabilityNote: "Open for Select Client Work"
+  },
+
+  briefOptions: {
+    services: [
+      "Native Android App",
+      "React Native App",
+      "Android Automation",
+      "Social Growth"
+    ],
+    timelines: [
+      "Urgent (1–2 wks)",
+      "Standard (3–4 wks)",
+      "Flexible"
+    ]
   },
 
   services: [
@@ -269,9 +281,16 @@ window.SITE_CONFIG = {
       repo: "TermuxBar",
       name: "TermuxBar",
       category: "android",
+      featured: true,
       stack: "Kotlin · Android · Termux",
+      tags: ["Kotlin", "Android Overlay", "Termux", "Non-Rooted"],
       language: "Kotlin",
       description: "Floating Android utility bar bridging quick Termux shell workflows and system triggers without root.",
+      highlights: [
+        "Instant floating launcher bar for frequently used Termux scripts and terminal tasks.",
+        "Works cleanly on stock non-rooted Android devices with low memory footprint.",
+        "Open-source Kotlin codebase publicly available on GitHub."
+      ],
       isPrivate: false,
       url: "https://github.com/Zohaib-13a/TermuxBar",
       updatedAt: "2026-12-07"
@@ -280,9 +299,16 @@ window.SITE_CONFIG = {
       repo: "VolumeMixBar",
       name: "VolumeMixBar",
       category: "android",
+      featured: true,
       stack: "Kotlin · Jetpack Compose · Shizuku",
+      tags: ["Kotlin", "Jetpack Compose", "Shizuku", "Liquid Glass"],
       language: "Kotlin",
       description: "Floating Liquid Glass per-channel Android audio mixer with morphing pill controls powered by Shizuku.",
+      highlights: [
+        "Per-app and per-channel volume sliders (Media, Call, Ring, Alarm) in a frosted overlay.",
+        "Fluid morphing pill-to-mixer transitions engineered at 120Hz in Jetpack Compose.",
+        "Uses Shizuku Binder APIs for system-grade audio control without root."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/VolumeMixBar",
       updatedAt: "2026-11-19"
@@ -291,9 +317,16 @@ window.SITE_CONFIG = {
       repo: "thumbdial",
       name: "MyPhone (thumbdial)",
       category: "android",
+      featured: true,
       stack: "Kotlin · Jetpack Compose · AGSL",
+      tags: ["Kotlin", "Jetpack Compose", "AGSL Shader", "Telecom API"],
       language: "Kotlin",
       description: "Flagship Liquid Glass custom Android dialer with 10 color palettes, calling cards, reminders & 18 scroll animations.",
+      highlights: [
+        "Full default Phone replacement with custom InCallService, CallStyle notifications & call screening.",
+        "Real AGSL Liquid Glass refractive tab bar + 10 dual Dark/Light full-app color palettes.",
+        "18 draw-phase scrolling animations (Simple default + 5 Classic + 12 Pro 3D effects)."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/thumbdial",
       updatedAt: "2026-12-07"
@@ -302,9 +335,16 @@ window.SITE_CONFIG = {
       repo: "MyMusic",
       name: "MyMusic",
       category: "android",
+      featured: false,
       stack: "Kotlin · Jetpack Compose",
+      tags: ["Kotlin", "Jetpack Compose", "Media3", "Dark UI"],
       language: "Kotlin",
       description: "Custom native Android music player crafted with monochrome dark aesthetics and smooth playback transitions.",
+      highlights: [
+        "Responsive local library indexing with clean dark-mode album presentation.",
+        "Fluid transport gestures, lock-screen media controls, and zero-bloat playback engine.",
+        "Engineered purely in Kotlin & Jetpack Compose."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/MyMusic",
       updatedAt: "2026-12-07"
@@ -313,9 +353,16 @@ window.SITE_CONFIG = {
       repo: "MyVideo",
       name: "MyVideo",
       category: "android",
+      featured: false,
       stack: "Kotlin · Jetpack Compose",
+      tags: ["Kotlin", "Jetpack Compose", "ExoPlayer", "Gestures"],
       language: "Kotlin",
       description: "Native Android video player engineered for responsive gesture controls and crisp full-screen playback.",
+      highlights: [
+        "Smooth swipe gestures for brightness, volume, and precision scrubbing.",
+        "Hardware-accelerated playback with minimal translucent HUD controls.",
+        "Built for zero stutter across modern high-refresh-rate Android screens."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/MyVideo",
       updatedAt: "2026-12-05"
@@ -324,9 +371,16 @@ window.SITE_CONFIG = {
       repo: "AppLens",
       name: "AppLens",
       category: "android",
+      featured: false,
       stack: "Kotlin · Android Utility",
+      tags: ["Kotlin", "PackageManager", "Android Utility"],
       language: "Kotlin",
       description: "Lightweight Android inspection and system utility app built for power users and streamlined workflows.",
+      highlights: [
+        "Inspect installed packages, permissions, and app metadata with clean filtering.",
+        "Designed for fast developer & power-user diagnostics directly on device.",
+        "Native Kotlin architecture with crisp dark surface hierarchy."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/AppLens",
       updatedAt: "2026-11-29"
@@ -335,9 +389,16 @@ window.SITE_CONFIG = {
       repo: "HaloSearch",
       name: "HaloSearch",
       category: "android",
+      featured: false,
       stack: "Kotlin · Android Overlay",
+      tags: ["Kotlin", "Screen Overlay", "Visual Search"],
       language: "Kotlin",
       description: "Visual on-screen search overlay utility for instant gesture-triggered screen selection and lookup.",
+      highlights: [
+        "Quick-invoke glowing halo overlay lets users circle or select content anywhere on screen.",
+        "Smooth Compose canvas feedback with low-latency gesture recognition.",
+        "Runs cleanly without root access on modern Android versions."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/HaloSearch",
       updatedAt: "2026-11-24"
@@ -346,9 +407,16 @@ window.SITE_CONFIG = {
       repo: "VolumeBarMix",
       name: "VolumeBarMix",
       category: "android",
+      featured: false,
       stack: "Kotlin · Jetpack Compose",
+      tags: ["Kotlin", "Jetpack Compose", "Audio UI"],
       language: "Kotlin",
       description: "Companion floating Android volume control bar exploring compact edge gestures and haptic curves.",
+      highlights: [
+        "Edge-anchored slim audio bar designed for effortless one-handed thumb reach.",
+        "Tactile haptic detents paired with smooth Compose spring interpolation.",
+        "Experimental companion architecture to VolumeMixBar."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/VolumeBarMix",
       updatedAt: "2026-11-20"
@@ -357,9 +425,16 @@ window.SITE_CONFIG = {
       repo: "coparent-hub",
       name: "KinSync (coparent-hub)",
       category: "react-native",
+      featured: true,
       stack: "TypeScript · React Native · Expo · Appwrite",
+      tags: ["TypeScript", "React Native", "Expo Router", "Appwrite"],
       language: "TypeScript",
       description: "Cross-platform co-parenting hub built with Expo Router and Appwrite for schedules, sync, and messaging.",
+      highlights: [
+        "Shared calendars, handoff tracking, and organized family communication in one app.",
+        "Powered by Expo Router file-based navigation and real-time Appwrite backend.",
+        "Single TypeScript codebase shipping cleanly to Android and iOS."
+      ],
       isPrivate: true,
       url: "https://github.com/Zohaib-13a/coparent-hub",
       updatedAt: "2026-11-22"
@@ -368,9 +443,16 @@ window.SITE_CONFIG = {
       repo: "asaan-loan-app",
       name: "Asaan Loan App",
       category: "react-native",
+      featured: false,
       stack: "React Native · Expo · Fintech UI",
+      tags: ["React Native", "Expo", "Fintech", "Mobile UX"],
       language: "TypeScript",
       description: "Clean mobile fintech and loan onboarding experience built with React Native and Expo.",
+      highlights: [
+        "Guided multi-step loan eligibility and repayment calculator flows.",
+        "Trust-focused mobile fintech design optimized for low-friction onboarding.",
+        "Built with modular React Native components for rapid backend integration."
+      ],
       isPrivate: true,
       url: "",
       updatedAt: "2026-11-18"
@@ -379,9 +461,16 @@ window.SITE_CONFIG = {
       repo: "PremiumPhones.pk",
       name: "PremiumPhones.pk",
       category: "ventures",
+      featured: true,
       stack: "E-Commerce · Mobile Storefront",
+      tags: ["E-Commerce", "Mobile Tech", "Direct Storefront"],
       language: "Venture",
       description: "Direct-to-consumer electronics and flagship mobile reselling storefront operated in Pakistan.",
+      highlights: [
+        "Curated flagship smartphones and premium mobile accessories.",
+        "End-to-end digital storefront, customer acquisition, and fulfillment workflow.",
+        "Live independent tech commerce venture operated alongside DearZohaib."
+      ],
       isPrivate: false,
       isVenture: true,
       url: "https://premiumphones.pk",

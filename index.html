@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DearZohaib — Mobile Apps, Android Systems &amp; Digital Growth</title>
   <meta name="description" content="Muhammad Zohaib (DearZohaib.com) — Native Android apps in Kotlin &amp; Jetpack Compose, React Native &amp; Expo builds, non-rooted Shizuku/Termux automation, and password-free social growth worldwide.">
+  <meta name="theme-color" id="metaThemeColor" content="#08080a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DearZohaib — Mobile Apps, Android Systems &amp; Digital Growth">
+  <meta property="og:description" content="Native Android apps in Kotlin &amp; Jetpack Compose, React Native &amp; Expo builds, non-rooted Android automation, and password-free organic social growth by Muhammad Zohaib.">
+  <meta property="og:url" content="https://dearzohaib.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DearZohaib — Mobile Apps, Android Systems &amp; Digital Growth">
+  <meta name="twitter:description" content="Design. Build. Grow. Independent mobile developer &amp; digital growth studio by Muhammad Zohaib.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23ffffff'%3EDZ%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
   <script>
     (function(){
       try {
@@ -21,6 +31,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<!-- Global 2px Reading Progress Hairline -->
+<div class="top-progress" aria-hidden="true"><i id="globalProg"></i></div>
 
 <header class="nav">
   <div class="wrap">
@@ -173,9 +186,14 @@
         </div>
       </div>
 
-      <!-- Minimal 6-Step Progress Rail -->
-      <div class="hero-dots" id="heroDots" aria-hidden="true">
-        <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+      <!-- Clickable 6-Step Progress Rail -->
+      <div class="hero-dots" id="heroDots" role="navigation" aria-label="Hero showcase steps">
+        <button type="button" class="is-on" data-step="0" aria-label="Intro"></button>
+        <button type="button" data-step="1" aria-label="Vision"></button>
+        <button type="button" data-step="2" aria-label="01 Native Android"></button>
+        <button type="button" data-step="3" aria-label="02 Cross-Platform"></button>
+        <button type="button" data-step="4" aria-label="03 Automation"></button>
+        <button type="button" data-step="5" aria-label="04 Social Growth"></button>
       </div>
 
       <div class="scene" id="scene" aria-hidden="true">
@@ -486,11 +504,18 @@
             <p class="studio-manifesto" id="studioManifesto">Clean code. Liquid glass. Real growth.</p>
           </div>
 
-          <div class="studio-filters" id="studioFilters" role="tablist" aria-label="Filter projects">
-            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="fp-count" data-count-for="all">11</span></button>
-            <button class="filter-pill" type="button" data-filter="android" role="tab" aria-selected="false">Android / Kotlin <span class="fp-count" data-count-for="android">8</span></button>
-            <button class="filter-pill" type="button" data-filter="react-native" role="tab" aria-selected="false">React Native <span class="fp-count" data-count-for="react-native">2</span></button>
-            <button class="filter-pill" type="button" data-filter="ventures" role="tab" aria-selected="false">Tools &amp; Ventures <span class="fp-count" data-count-for="ventures">1</span></button>
+          <div class="studio-controls">
+            <div class="studio-filters" id="studioFilters" role="tablist" aria-label="Filter projects">
+              <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="fp-count" data-count-for="all">11</span></button>
+              <button class="filter-pill" type="button" data-filter="android" role="tab" aria-selected="false">Android / Kotlin <span class="fp-count" data-count-for="android">8</span></button>
+              <button class="filter-pill" type="button" data-filter="react-native" role="tab" aria-selected="false">React Native <span class="fp-count" data-count-for="react-native">2</span></button>
+              <button class="filter-pill" type="button" data-filter="ventures" role="tab" aria-selected="false">Tools &amp; Ventures <span class="fp-count" data-count-for="ventures">1</span></button>
+            </div>
+            <label class="studio-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input id="repoSearch" type="search" placeholder="Search repos, Kotlin, Shizuku, Expo…" autocomplete="off" aria-label="Search projects and repositories">
+              <button class="search-clear" id="repoSearchClear" type="button" hidden aria-label="Clear search">×</button>
+            </label>
           </div>
 
           <div class="repo-grid" id="repoGrid" aria-live="polite"></div>
@@ -529,11 +554,49 @@
   <!-- ================= CONTACT ================= -->
   <section class="enroll" id="contact">
     <div class="wrap">
+      <!-- How We Work 3-Step Clarity Strip -->
+      <div class="process-strip reveal" aria-label="How we work">
+        <div class="proc-step">
+          <span class="proc-num">01</span>
+          <div>
+            <h3>Share Idea or Profile Link</h3>
+            <p>Tell me what you're building or share your social link — zero passwords or root needed.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-num">02</span>
+          <div>
+            <h3>Rapid Build &amp; Live Preview</h3>
+            <p>Fast iterative milestones, real device builds, and direct updates with me on WhatsApp or Fiverr.</p>
+          </div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-num">03</span>
+          <div>
+            <h3>Clean Delivery &amp; Support</h3>
+            <p>Production-ready APK/source code or measurable organic growth delivered smoothly worldwide.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="card reveal">
         <div>
           <p class="eyebrow">Direct Contact</p>
           <h2>Let's build or grow your <em>next project.</em></h2>
           <p>Message me directly on WhatsApp, order safely through Fiverr (zohaib13a), explore my code on GitHub, or send an email.</p>
+
+          <!-- Interactive Quick Brief Builder -->
+          <div class="brief-builder" id="briefBuilder">
+            <div class="brief-row">
+              <span class="brief-label">Focus</span>
+              <div class="brief-pills" id="briefServices"></div>
+            </div>
+            <div class="brief-row">
+              <span class="brief-label">Timeline</span>
+              <div class="brief-pills" id="briefTimelines"></div>
+            </div>
+            <input class="brief-input" id="briefNote" type="text" maxlength="140" placeholder="Optional: brief note, app idea, or social profile link…" aria-label="Optional project note or profile link">
+          </div>
         </div>
         <div class="wa-side">
           <div class="chat" aria-hidden="true"><span id="typed"></span><i class="caret"></i></div>
@@ -552,6 +615,10 @@
             </span>
             <span class="wa-go" aria-hidden="true">→</span>
           </a>
+          <div class="copy-strip">
+            <button class="copy-chip" id="copyPhoneBtn" type="button">Copy Phone</button>
+            <button class="copy-chip" id="copyEmailBtn" type="button">Copy Email</button>
+          </div>
         </div>
       </div>
 
@@ -597,6 +664,38 @@
     <p class="copy" id="copyrightLine">© 2026 Muhammad Zohaib · DearZohaib.com. All rights reserved.</p>
   </div>
 </footer>
+
+<!-- Interactive Liquid Glass Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-sheet" id="projectModalSheet">
+    <div class="pm-head">
+      <div class="pm-badges" id="pmBadges"></div>
+      <button class="tp-close" id="pmClose" type="button" aria-label="Close project details">×</button>
+    </div>
+    <h3 class="pm-title" id="pmTitle">Project Name</h3>
+    <p class="pm-stack" id="pmStack"></p>
+    <p class="pm-desc" id="pmDesc"></p>
+    <ul class="pm-highlights" id="pmHighlights"></ul>
+    <div class="pm-tags" id="pmTags"></div>
+    <div class="pm-actions">
+      <a class="btn btn-glass-primary" id="pmPrimaryCta" href="#" target="_blank" rel="noopener">Open →</a>
+      <button class="btn btn-line" id="pmCopyBtn" type="button">Copy Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Liquid Glass Quick Dock -->
+<div class="quick-dock" id="quickDock" aria-label="Quick actions">
+  <a class="dock-btn" data-wa-link href="https://wa.me/923220237600" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>
+  </a>
+  <button class="dock-btn" id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- Frosted Glass Toast Notification -->
+<div class="glass-toast" id="copyToast" role="status" aria-live="polite" hidden>Copied to clipboard ✓</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

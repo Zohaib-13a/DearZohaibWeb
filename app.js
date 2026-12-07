@@ -111,6 +111,10 @@
     if (activePaletteLabel && pal) {
       activePaletteLabel.textContent = pal.name.split(' ')[0];
     }
+    const metaTheme = $('#metaThemeColor');
+    if (metaTheme && pal && pal.swatches && pal.swatches[currentMode]) {
+      metaTheme.setAttribute('content', pal.swatches[currentMode][0]);
+    }
     if (modeDarkBtn) modeDarkBtn.classList.toggle('is-active', currentMode === 'dark');
     if (modeLightBtn) modeLightBtn.classList.toggle('is-active', currentMode === 'light');
     renderPaletteCards();
@@ -379,9 +383,12 @@
   const scene = $('#scene');
   const shadow = $('#shadow');
   const panels = $$('.hero .panel');
-  const heroDots = $$('#heroDots i');
+  const heroDots = $$('#heroDots button');
   const heroBg = $('.hero-bg');
   const heroProg = $('#heroProg');
+  const globalProg = $('#globalProg');
+  const quickDock = $('#quickDock');
+  const backToTopBtn = $('#backToTopBtn');
   const pulse = $('#pulse');
   const curtain = $('#curtain');
   const curtainLeft = $('#curtainLeft');
@@ -389,6 +396,59 @@
   const curtainSeam = $('#curtainSeam');
   const scrollHint = $('#scrollhint');
   const SEG = [0, 0.08, 0.32, 0.48, 0.64, 0.80, 1.001];
+
+  // Clickable 6-step Hero Dots -> smooth scroll to exact showcase step
+  heroDots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      const vh = scene.clientHeight || innerHeight;
+      const totalScroll = Math.max(1, hero.offsetHeight - vh);
+      const mid = i === 0 ? 0 : i === panels.length - 1 ? 0.94 : (SEG[i] + SEG[i + 1]) * 0.5;
+      window.scrollTo({ top: hero.offsetTop + totalScroll * mid, behavior: still ? 'auto' : 'smooth' });
+    });
+  });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    });
+  }
+
+  // Subtle 3D Pointer Tilt on Desktop (disabled on touch / reduced motion)
+  let ptrX = 0;
+  let ptrY = 0;
+  let ptrXS = 0;
+  let ptrYS = 0;
+  if (!still && matchMedia('(pointer: fine)').matches) {
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        ptrX = ((e.clientX / Math.max(1, innerWidth)) - 0.5) * 2;
+        ptrY = ((e.clientY / Math.max(1, innerHeight)) - 0.5) * 2;
+      },
+      { passive: true }
+    );
+  }
+
+  // Active Navbar Section Spy
+  (function initNavSpy() {
+    const navLinks = $$('.nav nav a');
+    const sections = navLinks
+      .map((a) => ({ a, el: $(a.getAttribute('href')) }))
+      .filter((item) => item.el);
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            navLinks.forEach((link) => link.classList.toggle('is-current', link.getAttribute('href') === id));
+          }
+        });
+      },
+      { rootMargin: '-38% 0px -48% 0px', threshold: 0.01 }
+    );
+    sections.forEach((s) => obs.observe(s.el));
+  })();
 
   let hp = 0;
   let hpS = 0;
@@ -400,8 +460,15 @@
     const mobile = vw <= 860;
     const r = hero.getBoundingClientRect();
 
+    // Global 2px scroll hairline + Floating Glass Quick Dock visibility
+    const docMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    if (globalProg) globalProg.style.transform = `scaleX(${clamp(scrollY / docMax)})`;
+    if (quickDock) quickDock.classList.toggle('is-visible', scrollY > innerHeight * 0.75);
+
     hp = clamp(-r.top / Math.max(1, r.height - vh));
     hpS = still ? hp : hpS + (hp - hpS) * 0.14;
+    ptrXS += (ptrX - ptrXS) * 0.08;
+    ptrYS += (ptrY - ptrYS) * 0.08;
     const p = hpS;
     const t = still ? 0 : (now - t0) / 1000;
 
@@ -444,7 +511,7 @@
 
     const bob = Math.sin(t * 1.3) * 11;
     world.style.transform = `translate3d(${wx}px,${wy}px,0) scale(${sc})`;
-    tilt.style.transform = 'rotateX(-18deg)';
+    tilt.style.transform = `rotateX(${-18 - ptrYS * 4.5}deg) rotateY(${ptrXS * 5.5}deg)`;
 
     const spin = ease(clamp((p - 0.21) / 0.11));
     const sway = p > SEG[2] ? Math.sin(((p - SEG[2]) / (1 - SEG[2])) * Math.PI * 3) * 24 : 0;
@@ -650,13 +717,158 @@
   }
 
   /* ========================================================================
-     7. Inside the Studio · Repos Grid + Live Filter Counts + GitHub API Sync
+     7. Inside the Studio · Search + Filters + Deep-Dive Modal + GitHub Sync
      ======================================================================== */
   const repoGrid = $('#repoGrid');
   const studioStatus = $('#studioStatus');
   const filterButtons = $$('#studioFilters .filter-pill');
+  const repoSearchInput = $('#repoSearch');
+  const repoSearchClear = $('#repoSearchClear');
   let activeFilter = 'all';
+  let searchQuery = '';
   let allProjects = Array.isArray(CFG.projects) ? CFG.projects.map((p) => ({ ...p })) : [];
+
+  // Copy Toast Utility
+  const copyToast = $('#copyToast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!copyToast) return;
+    copyToast.textContent = msg;
+    copyToast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      copyToast.hidden = true;
+    }, 2200);
+  }
+
+  async function copyText(text, label) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.append(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`${label} copied ✓`);
+    } catch (_) {
+      showToast(text);
+    }
+  }
+
+  if ($('#copyPhoneBtn')) {
+    $('#copyPhoneBtn').addEventListener('click', () => copyText(CONTACT.whatsappDisplay || '+92 322 0237600', 'Phone'));
+  }
+  if ($('#copyEmailBtn')) {
+    $('#copyEmailBtn').addEventListener('click', () => copyText(CONTACT.email || 'M.zohaibmughal13a@gmail.com', 'Email'));
+  }
+
+  // Project Detail Glass Modal
+  const projectModal = $('#projectModal');
+  const pmClose = $('#pmClose');
+  const pmBadges = $('#pmBadges');
+  const pmTitle = $('#pmTitle');
+  const pmStack = $('#pmStack');
+  const pmDesc = $('#pmDesc');
+  const pmHighlights = $('#pmHighlights');
+  const pmTags = $('#pmTags');
+  const pmPrimaryCta = $('#pmPrimaryCta');
+  const pmCopyBtn = $('#pmCopyBtn');
+  let activeModalProj = null;
+
+  function resolveProjectMeta(proj) {
+    if (proj.isVenture) {
+      return {
+        badgeClass: 'repo-badge is-venture',
+        badgeText: 'Live Storefront',
+        ctaHref: proj.url,
+        ctaText: `${proj.ctaLabel || 'Visit Storefront'} →`
+      };
+    }
+    if (!proj.isPrivate && proj.url) {
+      return {
+        badgeClass: 'repo-badge is-public',
+        badgeText: 'Public Repo',
+        ctaHref: proj.url,
+        ctaText: 'View on GitHub →'
+      };
+    }
+    return {
+      badgeClass: 'repo-badge',
+      badgeText: 'Private Repo',
+      ctaHref: waHrefWithMsg(
+        `Hi Zohaib, I saw ${proj.name} on DearZohaib.com and would like to request a demo or discuss a similar build.`
+      ),
+      ctaText: 'Request Demo →'
+    };
+  }
+
+  function formatMonthYear(iso) {
+    if (!iso || iso.length < 7) return '';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const parts = iso.split('-');
+    const m = parseInt(parts[1], 10) - 1;
+    return months[m] ? `${months[m]} ${parts[0]}` : iso;
+  }
+
+  function openProjectModal(proj) {
+    if (!projectModal) return;
+    activeModalProj = proj;
+    const meta = resolveProjectMeta(proj);
+    pmBadges.innerHTML =
+      (proj.featured ? '<span class="repo-flagship">Flagship</span>' : '') +
+      `<span class="${meta.badgeClass}">${meta.badgeText}</span>`;
+    pmTitle.textContent = proj.name;
+    pmStack.textContent = proj.stack || proj.language || 'Software Engineering';
+    pmDesc.textContent = proj.description || 'Engineered directly by Muhammad Zohaib.';
+
+    const bullets = Array.isArray(proj.highlights) && proj.highlights.length
+      ? proj.highlights
+      : [
+          `Engineered with ${proj.stack || proj.language || 'modern mobile tooling'} for smooth daily use.`,
+          'Built directly by Muhammad Zohaib (DearZohaib.com) with clean dark/light UI polish.'
+        ];
+    pmHighlights.innerHTML = bullets.map((b) => `<li>${b}</li>`).join('');
+
+    const tags = Array.isArray(proj.tags) && proj.tags.length
+      ? proj.tags
+      : (proj.stack || proj.language || 'Code').split('·').map((s) => s.trim()).filter(Boolean);
+    pmTags.innerHTML = tags.map((t) => `<span>${t}</span>`).join('');
+
+    pmPrimaryCta.href = meta.ctaHref;
+    pmPrimaryCta.textContent = meta.ctaText;
+    projectModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProjectModal() {
+    if (!projectModal || projectModal.hidden) return;
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
+    activeModalProj = null;
+  }
+
+  if (pmClose) pmClose.addEventListener('click', closeProjectModal);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+  }
+  if (pmCopyBtn) {
+    pmCopyBtn.addEventListener('click', () => {
+      if (!activeModalProj) return;
+      const summary = `${activeModalProj.name} (${activeModalProj.stack}) — ${activeModalProj.description} | ${activeModalProj.url || CFG.domain}`;
+      copyText(summary, activeModalProj.name);
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeProjectModal();
+  });
 
   const LANG_COLORS = {
     kotlin: '#a78bfa',
@@ -692,47 +904,58 @@
     if (!repoGrid) return;
     updateFilterCounts();
 
-    const visible =
-      activeFilter === 'all'
-        ? allProjects
-        : allProjects.filter((p) => p.category === activeFilter);
+    const q = searchQuery.trim().toLowerCase();
+    const visible = allProjects.filter((p) => {
+      if (activeFilter !== 'all' && p.category !== activeFilter) return false;
+      if (!q) return true;
+      const hay = `${p.name} ${p.repo || ''} ${p.stack || ''} ${p.language || ''} ${p.description || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
 
     repoGrid.innerHTML = '';
+    if (!visible.length) {
+      repoGrid.innerHTML = `<div class="repo-empty">No projects matching "${searchQuery}". Try searching Kotlin, Shizuku, Expo, or clear the filter.</div>`;
+      return;
+    }
+
     visible.forEach((proj) => {
       const card = document.createElement('article');
       card.className = 'repo-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Inspect ${proj.name} project details`);
 
-      let badgeHtml = '';
-      let ctaHref = '';
-      let ctaText = '';
-
-      if (proj.isVenture) {
-        badgeHtml = '<span class="repo-badge is-venture">Live Storefront</span>';
-        ctaHref = proj.url;
-        ctaText = `${proj.ctaLabel || 'Visit Storefront'} →`;
-      } else if (!proj.isPrivate && proj.url) {
-        badgeHtml = '<span class="repo-badge is-public">Public Repo</span>';
-        ctaHref = proj.url;
-        ctaText = 'View on GitHub →';
-      } else {
-        badgeHtml = '<span class="repo-badge">Private Repo</span>';
-        ctaHref = waHrefWithMsg(
-          `Hi Zohaib, I saw ${proj.name} on DearZohaib.com and would like to request a demo or discuss a similar build.`
-        );
-        ctaText = 'Request Demo →';
-      }
-
+      const meta = resolveProjectMeta(proj);
       const langKey = (proj.language || '').toLowerCase();
       const dotColor = LANG_COLORS[langKey] || 'var(--accent)';
+      const dateStr = formatMonthYear(proj.updatedAt);
 
       card.innerHTML =
         `<div class="repo-top">` +
         `<h3 class="repo-name">${proj.name}</h3>` +
-        badgeHtml +
+        `<div class="repo-badges-wrap">` +
+        (proj.featured ? '<span class="repo-flagship">Flagship</span>' : '') +
+        `<span class="${meta.badgeClass}">${meta.badgeText}</span>` +
+        `</div>` +
         `</div>` +
         `<div class="repo-stack"><span class="lang-dot" style="background:${dotColor}"></span><span>${proj.stack || proj.language || 'Software'}</span></div>` +
         `<p class="repo-desc">${proj.description || 'Engineered directly by Muhammad Zohaib.'}</p>` +
-        `<a class="repo-cta" href="${ctaHref}" target="_blank" rel="noopener">${ctaText}</a>`;
+        `<div class="repo-bottom">` +
+        `<a class="repo-cta" href="${meta.ctaHref}" target="_blank" rel="noopener">${meta.ctaText}</a>` +
+        (dateStr ? `<span class="repo-updated">${dateStr}</span>` : '') +
+        `</div>`;
+
+      const ctaLink = card.querySelector('.repo-cta');
+      if (ctaLink) ctaLink.addEventListener('click', (e) => e.stopPropagation());
+
+      card.addEventListener('click', () => openProjectModal(proj));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProjectModal(proj);
+        }
+      });
+
       repoGrid.append(card);
     });
 
@@ -753,6 +976,25 @@
       renderProjects();
     });
   });
+
+  if (repoSearchInput) {
+    repoSearchInput.addEventListener('input', () => {
+      searchQuery = repoSearchInput.value;
+      if (repoSearchClear) repoSearchClear.hidden = !searchQuery;
+      renderProjects();
+    });
+  }
+  if (repoSearchClear) {
+    repoSearchClear.addEventListener('click', () => {
+      searchQuery = '';
+      if (repoSearchInput) {
+        repoSearchInput.value = '';
+        repoSearchInput.focus();
+      }
+      repoSearchClear.hidden = true;
+      renderProjects();
+    });
+  }
 
   renderProjects();
 
@@ -803,28 +1045,85 @@
   })();
 
   /* ========================================================================
-     8. Contact Section (Auto-Typing WhatsApp Bubble)
+     8. Contact Section (Interactive Quick Brief Builder + Live WhatsApp Bubble)
      ======================================================================== */
   const typed = $('#typed');
+  const waBtn = $('#wa');
+  const briefServicesEl = $('#briefServices');
+  const briefTimelinesEl = $('#briefTimelines');
+  const briefNoteInput = $('#briefNote');
+  const briefCfg = CFG.briefOptions || {};
+  const briefServicesList = briefCfg.services || ['Native Android App', 'React Native App', 'Android Automation', 'Social Growth'];
+  const briefTimelinesList = briefCfg.timelines || ['Urgent (1–2 wks)', 'Standard (3–4 wks)', 'Flexible'];
+
+  let selectedBriefService = briefServicesList[0];
+  let selectedBriefTimeline = briefTimelinesList[1] || briefTimelinesList[0];
+  let customBriefNote = '';
+  let briefCustomized = false;
+  let activeWaMsg = waPrefill;
   let ty = 0;
   let tyNext = 0;
 
+  function buildBriefMessage() {
+    if (!briefCustomized) return waPrefill;
+    const base = `Hi Zohaib! I'm interested in ${selectedBriefService} (Timeline: ${selectedBriefTimeline}).`;
+    return customBriefNote.trim() ? `${base} Note: ${customBriefNote.trim()}` : `${base} Please share next steps.`;
+  }
+
+  function syncBriefToWhatsApp() {
+    activeWaMsg = buildBriefMessage();
+    if (waBtn) waBtn.href = waHrefWithMsg(activeWaMsg);
+    if (typed) {
+      typed.textContent = activeWaMsg;
+      ty = activeWaMsg.length;
+      tyNext = performance.now() + 2600;
+    }
+  }
+
+  function renderBriefPills(container, items, getCurrent, onPick) {
+    if (!container) return;
+    container.innerHTML = '';
+    items.forEach((label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'brief-pill' + (getCurrent() === label ? ' is-active' : '');
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        briefCustomized = true;
+        onPick(label);
+        renderBriefPills(container, items, getCurrent, onPick);
+        syncBriefToWhatsApp();
+      });
+      container.append(b);
+    });
+  }
+
+  renderBriefPills(briefServicesEl, briefServicesList, () => selectedBriefService, (v) => (selectedBriefService = v));
+  renderBriefPills(briefTimelinesEl, briefTimelinesList, () => selectedBriefTimeline, (v) => (selectedBriefTimeline = v));
+  if (briefNoteInput) {
+    briefNoteInput.addEventListener('input', () => {
+      briefCustomized = true;
+      customBriefNote = briefNoteInput.value;
+      syncBriefToWhatsApp();
+    });
+  }
+
   function typeFrame(now) {
     if (!typed) return;
-    if (still) {
-      if (!typed.textContent) typed.textContent = waPrefill;
+    if (still || briefCustomized) {
+      if (typed.textContent !== activeWaMsg) typed.textContent = activeWaMsg;
       return;
     }
     const r = typed.parentNode.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || now < tyNext) return;
-    if (ty > waPrefill.length) {
+    if (ty > activeWaMsg.length) {
       ty = 0;
       typed.textContent = '';
       tyNext = now + 500;
       return;
     }
-    typed.textContent = waPrefill.slice(0, ty++);
-    tyNext = now + (ty > waPrefill.length ? 3200 : 32);
+    typed.textContent = activeWaMsg.slice(0, ty++);
+    tyNext = now + (ty > activeWaMsg.length ? 3200 : 32);
   }
 
   /* ========================================================================

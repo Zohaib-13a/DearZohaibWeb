@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="obsidian-mono" data-mode="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DearZohaib — Mobile Apps, Android Systems &amp; Digital Growth</title>
   <meta name="description" content="Muhammad Zohaib (DearZohaib.com) — Native Android apps in Kotlin &amp; Jetpack Compose, React Native &amp; Expo builds, non-rooted Shizuku/Termux automation, and password-free social growth worldwide.">
+  <script>
+    (function(){
+      try {
+        var p = localStorage.getItem('dz_palette');
+        var m = localStorage.getItem('dz_mode');
+        if (p) document.documentElement.setAttribute('data-palette', p);
+        if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-mode', m);
+      } catch(e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,15 +28,81 @@
       <span class="mono" data-brand-monogram aria-hidden="true">DZ</span>
       <span data-brand-name>DearZohaib</span>
     </a>
+
     <nav aria-label="Main">
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#projects">Projects</a>
+      <a href="#location">Location</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-glass-primary" href="#contact">Start a Project →</a>
+
+    <div class="nav-actions">
+      <!-- Quick Dark / Light Mode Toggle -->
+      <button class="icon-pill" id="modeQuickToggle" type="button" aria-label="Switch light or dark mode" title="Toggle Dark / Light mode">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <!-- Palette Studio Trigger Pill -->
+      <button class="palette-pill" id="themeToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themePopover" title="Color Palettes &amp; Theme Studio">
+        <span class="palette-dot" id="activePaletteDot" aria-hidden="true"></span>
+        <span class="palette-pill-label" id="activePaletteLabel">Themes</span>
+      </button>
+
+      <a class="btn btn-glass-primary nav-cta" href="#contact">Start a Project →</a>
+
+      <!-- Mobile Quick-Nav Trigger -->
+      <button class="icon-pill mobile-menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<!-- Floating Liquid Glass Palette Studio Popover -->
+<aside class="theme-popover" id="themePopover" hidden aria-label="Color Palette Studio">
+  <div class="tp-head">
+    <div>
+      <p class="tp-title">Appearance Studio</p>
+      <p class="tp-sub">6 dual Light &amp; Dark palettes</p>
+    </div>
+    <button class="tp-close" id="themeClose" type="button" aria-label="Close appearance studio">×</button>
+  </div>
+
+  <!-- Dual Dark / Light Segmented Control -->
+  <div class="mode-switch" role="group" aria-label="Color mode">
+    <button class="mode-btn is-active" id="modeDarkBtn" type="button" data-mode-pick="dark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+      Dark
+    </button>
+    <button class="mode-btn" id="modeLightBtn" type="button" data-mode-pick="light">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+      Light
+    </button>
+  </div>
+
+  <div class="palette-grid" id="paletteGrid"></div>
+</aside>
+
+<!-- Mobile Quick-Nav Drawer -->
+<nav class="mobile-drawer" id="mobileMenu" hidden aria-label="Mobile Navigation">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#projects">Projects &amp; Repos</a>
+  <a href="#location">Location &amp; Telemetry</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-glass-primary" href="#contact" style="margin-top:6px">Start a Project →</a>
+</nav>
 
 <main>
   <!-- ================= HERO (SCROLL-PINNED 3D STAGE + SPLIT CURTAIN) ================= -->
@@ -34,6 +110,7 @@
     <div class="stage">
       <div class="hero-bg"></div>
       <div class="floor" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
       <!-- Split-Curtain Monogram Reveal Doors (DZ | DZ) -->
       <div class="curtain" id="curtain" aria-hidden="true">
@@ -96,6 +173,11 @@
         </div>
       </div>
 
+      <!-- Minimal 6-Step Progress Rail -->
+      <div class="hero-dots" id="heroDots" aria-hidden="true">
+        <i class="is-on"></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+
       <div class="scene" id="scene" aria-hidden="true">
         <div class="world" id="world">
           <div class="tilt" id="tilt">
@@ -119,7 +201,7 @@
     </div>
     <div class="wrap">
       <div class="grid">
-        <div>
+        <div class="reveal">
           <p class="eyebrow" style="margin-bottom:14px">About DearZohaib</p>
           <h2>One builder. Full-stack mobile, automation &amp; <em>digital growth.</em></h2>
           <p class="body">
@@ -174,186 +256,173 @@
           <div class="stagebox" id="stagebox" aria-hidden="true">
             <!-- Scene 1: Native Android Liquid Glass Volume Pill Morphing into Sliders -->
             <svg class="cscene on" viewBox="0 0 400 260">
-              <rect x="0" y="0" width="400" height="260" fill="none" />
-              <!-- Dark Phone Frame -->
-              <rect x="44" y="20" width="142" height="220" rx="24" fill="#121216" stroke="rgba(255,255,255,.22)" stroke-width="1.8" />
-              <rect x="97" y="29" width="36" height="5" rx="2.5" fill="rgba(255,255,255,.22)" />
-              <!-- Subtle phone grid lines -->
-              <rect x="58" y="48" width="52" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
-              <rect x="118" y="48" width="54" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
-              <rect x="58" y="102" width="114" height="26" rx="8" fill="rgba(255,255,255,.04)" />
-              <!-- Frosted Liquid Glass Morphing Pill -> Expanded Channel Mixer -->
+              <rect class="sv-frame" x="44" y="20" width="142" height="220" rx="24" />
+              <rect class="sv-muted-fill" x="97" y="29" width="36" height="5" rx="2.5" />
+              <rect class="sv-card" x="58" y="48" width="52" height="44" rx="10" />
+              <rect class="sv-card" x="118" y="48" width="54" height="44" rx="10" />
+              <rect class="sv-card" x="58" y="102" width="114" height="26" rx="8" />
               <g class="m1-pill s-box">
-                <rect x="64" y="138" width="102" height="86" rx="18" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.45)" stroke-width="1.4" />
-                <text x="115" y="153" text-anchor="middle" style="font-size:7px;fill:#fff;opacity:.9">LIQUID GLASS MIXER</text>
-                <!-- Media slider -->
-                <text x="74" y="170" style="font-size:6.5px;fill:rgba(244,244,246,.75)">MEDIA</text>
-                <rect x="74" y="174" width="82" height="6" rx="3" fill="rgba(255,255,255,.14)" />
-                <rect class="m1-bar b1" x="74" y="174" width="62" height="6" rx="3" fill="#f4f4f6" />
-                <!-- Call slider -->
-                <text x="74" y="191" style="font-size:6.5px;fill:rgba(244,244,246,.75)">CALL</text>
-                <rect x="74" y="195" width="82" height="6" rx="3" fill="rgba(255,255,255,.14)" />
-                <rect class="m1-bar b2" x="74" y="195" width="48" height="6" rx="3" fill="#d4d4dc" />
-                <!-- Ring slider -->
-                <text x="74" y="212" style="font-size:6.5px;fill:rgba(244,244,246,.75)">RING</text>
-                <rect x="74" y="216" width="82" height="5" rx="2.5" fill="rgba(255,255,255,.14)" />
-                <rect class="m1-bar b3" x="74" y="216" width="70" height="5" rx="2.5" fill="#ffffff" />
+                <rect class="sv-glass" x="64" y="138" width="102" height="86" rx="18" />
+                <text class="sv-txt-hi" x="115" y="153" text-anchor="middle" style="font-size:7px">LIQUID GLASS MIXER</text>
+                <text class="sv-txt-sub" x="74" y="170" style="font-size:6.5px">MEDIA</text>
+                <rect class="sv-track" x="74" y="174" width="82" height="6" rx="3" />
+                <rect class="m1-bar b1 sv-accent-fill" x="74" y="174" width="66" height="6" rx="3" />
+                <text class="sv-txt-sub" x="74" y="191" style="font-size:6.5px">CALL</text>
+                <rect class="sv-track" x="74" y="195" width="82" height="6" rx="3" />
+                <rect class="m1-bar b2 sv-accent-soft-fill" x="74" y="195" width="52" height="6" rx="3" />
+                <text class="sv-txt-sub" x="74" y="212" style="font-size:6.5px">RING</text>
+                <rect class="sv-track" x="74" y="216" width="82" height="5" rx="2.5" />
+                <rect class="m1-bar b3 sv-accent-fill" x="74" y="216" width="74" height="5" rx="2.5" />
               </g>
-              <!-- Right side stack badges & spec readout -->
               <g transform="translate(208,42)">
-                <text x="0" y="14" style="font-size:8px;fill:rgba(244,244,246,.55)">NATIVE STACK</text>
-                <rect class="m1-chip c1" x="0" y="26" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
-                <circle cx="18" cy="42" r="4" fill="#fff" />
-                <text x="30" y="45" style="font-size:8.5px;fill:#fff">KOTLIN</text>
+                <text class="sv-txt-sub" x="0" y="14" style="font-size:8px">NATIVE STACK</text>
+                <rect class="m1-chip c1 sv-glass-chip" x="0" y="26" width="146" height="32" rx="16" />
+                <circle class="sv-accent-fill" cx="18" cy="42" r="4" />
+                <text class="sv-txt-hi" x="30" y="45" style="font-size:8.5px">KOTLIN</text>
 
-                <rect class="m1-chip c2" x="0" y="68" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
-                <circle cx="18" cy="84" r="4" fill="#d4d4dc" />
-                <text x="30" y="87" style="font-size:8.5px;fill:#fff">JETPACK COMPOSE</text>
+                <rect class="m1-chip c2 sv-glass-chip" x="0" y="68" width="146" height="32" rx="16" />
+                <circle class="sv-accent-soft-fill" cx="18" cy="84" r="4" />
+                <text class="sv-txt-hi" x="30" y="87" style="font-size:8.5px">JETPACK COMPOSE</text>
 
-                <rect class="m1-chip c3" x="0" y="110" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
-                <circle cx="18" cy="126" r="4" fill="#a1a1aa" />
-                <text x="30" y="129" style="font-size:8.5px;fill:#fff">SHIZUKU API</text>
+                <rect class="m1-chip c3 sv-glass-chip" x="0" y="110" width="146" height="32" rx="16" />
+                <circle class="sv-accent-fill" cx="18" cy="126" r="4" />
+                <text class="sv-txt-hi" x="30" y="129" style="font-size:8.5px">SHIZUKU API</text>
 
-                <text x="0" y="172" style="font-size:7.5px;fill:rgba(244,244,246,.5)">120HZ MORPHING UI</text>
+                <text class="sv-txt-sub" x="0" y="172" style="font-size:7.5px">120HZ MORPHING UI</text>
               </g>
             </svg>
 
             <!-- Scene 2: Dual Synchronized Mobile Screens + Expo / Appwrite / Firebase Hub -->
             <svg class="cscene" viewBox="0 0 400 260">
-              <!-- Sync connection tracks -->
               <path class="s-ln" d="M108 118 H156 M244 118 H292" />
               <path class="s-ln" d="M108 148 H156 M244 148 H292" />
-              <!-- Left Device (Android) -->
-              <rect x="28" y="48" width="80" height="154" rx="16" fill="#131318" stroke="rgba(255,255,255,.32)" stroke-width="1.6" />
-              <rect x="40" y="68" width="56" height="22" rx="6" fill="rgba(255,255,255,.10)" />
-              <rect x="40" y="98" width="56" height="14" rx="4" fill="rgba(255,255,255,.07)" />
-              <rect x="40" y="120" width="56" height="34" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" />
-              <rect x="40" y="162" width="38" height="10" rx="5" fill="#f4f4f6" />
-              <text x="68" y="222" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.7)">ANDROID</text>
+              <rect class="sv-frame" x="28" y="48" width="80" height="154" rx="16" />
+              <rect class="sv-card" x="40" y="68" width="56" height="22" rx="6" />
+              <rect class="sv-card" x="40" y="98" width="56" height="14" rx="4" />
+              <rect class="sv-glass-chip" x="40" y="120" width="56" height="34" rx="6" />
+              <rect class="sv-accent-fill" x="40" y="162" width="38" height="10" rx="5" />
+              <text class="sv-txt-sub" x="68" y="222" text-anchor="middle" style="font-size:8px">ANDROID</text>
 
-              <!-- Right Device (iOS) -->
-              <rect x="292" y="48" width="80" height="154" rx="16" fill="#131318" stroke="rgba(255,255,255,.32)" stroke-width="1.6" />
-              <rect x="304" y="68" width="56" height="22" rx="6" fill="rgba(255,255,255,.10)" />
-              <rect x="304" y="98" width="56" height="14" rx="4" fill="rgba(255,255,255,.07)" />
-              <rect x="304" y="120" width="56" height="34" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" />
-              <rect x="304" y="162" width="38" height="10" rx="5" fill="#f4f4f6" />
-              <text x="332" y="222" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.7)">iOS</text>
+              <rect class="sv-frame" x="292" y="48" width="80" height="154" rx="16" />
+              <rect class="sv-card" x="304" y="68" width="56" height="22" rx="6" />
+              <rect class="sv-card" x="304" y="98" width="56" height="14" rx="4" />
+              <rect class="sv-glass-chip" x="304" y="120" width="56" height="34" rx="6" />
+              <rect class="sv-accent-fill" x="304" y="162" width="38" height="10" rx="5" />
+              <text class="sv-txt-sub" x="332" y="222" text-anchor="middle" style="font-size:8px">iOS</text>
 
-              <!-- Central Backend Hub -->
               <g class="m2-hub s-box">
-                <rect x="152" y="76" width="96" height="114" rx="18" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.45)" stroke-width="1.5" />
-                <text x="200" y="102" text-anchor="middle" style="font-size:8px;fill:#fff">EXPO ROUTER</text>
-                <line x1="168" y1="114" x2="232" y2="114" stroke="rgba(255,255,255,.18)" />
-                <text x="200" y="135" text-anchor="middle" style="font-size:8px;fill:#e4e4ec">APPWRITE</text>
-                <line x1="168" y1="147" x2="232" y2="147" stroke="rgba(255,255,255,.18)" />
-                <text x="200" y="168" text-anchor="middle" style="font-size:8px;fill:#d4d4dc">FIREBASE</text>
+                <rect class="sv-glass" x="152" y="76" width="96" height="114" rx="18" />
+                <text class="sv-txt-hi" x="200" y="102" text-anchor="middle" style="font-size:8px">EXPO ROUTER</text>
+                <line class="sv-divider" x1="168" y1="114" x2="232" y2="114" />
+                <text class="sv-txt-accent" x="200" y="135" text-anchor="middle" style="font-size:8px">APPWRITE</text>
+                <line class="sv-divider" x1="168" y1="147" x2="232" y2="147" />
+                <text class="sv-txt-hi" x="200" y="168" text-anchor="middle" style="font-size:8px">FIREBASE</text>
               </g>
 
-              <!-- Animated Sync Data Packets -->
-              <circle class="m2-pkt p1" cx="108" cy="118" r="4.5" fill="#ffffff" />
-              <circle class="m2-pkt p2" cx="244" cy="118" r="4.5" fill="#ffffff" />
-              <circle class="m2-pkt p3" cx="292" cy="148" r="4.5" fill="#d4d4dc" />
-              <circle class="m2-pkt p4" cx="156" cy="148" r="4.5" fill="#d4d4dc" />
+              <circle class="m2-pkt p1 sv-accent-fill" cx="108" cy="118" r="4.5" />
+              <circle class="m2-pkt p2 sv-accent-fill" cx="244" cy="118" r="4.5" />
+              <circle class="m2-pkt p3 sv-accent-soft-fill" cx="292" cy="148" r="4.5" />
+              <circle class="m2-pkt p4 sv-accent-soft-fill" cx="156" cy="148" r="4.5" />
 
-              <text x="200" y="34" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.6)">REAL-TIME CROSS-PLATFORM SYNC</text>
-              <text x="200" y="244" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.5)">REACT NATIVE · ONE CODEBASE</text>
+              <text class="sv-txt-sub" x="200" y="34" text-anchor="middle" style="font-size:8px">REAL-TIME CROSS-PLATFORM SYNC</text>
+              <text class="sv-txt-sub" x="200" y="244" text-anchor="middle" style="font-size:8px">REACT NATIVE · ONE CODEBASE</text>
             </svg>
 
             <!-- Scene 3: Non-Rooted Android Automation Command Flow -->
             <svg class="cscene" viewBox="0 0 400 260">
-              <!-- Top Non-Rooted Lock Badge -->
-              <rect x="132" y="20" width="136" height="26" rx="13" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.35)" />
-              <rect x="148" y="31" width="9" height="7" rx="1.5" fill="#fff" />
-              <path d="M150 31v-2.5a2.5 2.5 0 0 1 5 0V31" fill="none" stroke="#fff" stroke-width="1.4" />
-              <text x="207" y="36.5" text-anchor="middle" style="font-size:8px;fill:#fff">NON-ROOTED · SAFE</text>
+              <rect class="sv-glass-chip" x="132" y="20" width="136" height="26" rx="13" />
+              <rect class="sv-accent-fill" x="148" y="31" width="9" height="7" rx="1.5" />
+              <path class="sv-accent-stroke" d="M150 31v-2.5a2.5 2.5 0 0 1 5 0V31" fill="none" stroke-width="1.5" />
+              <text class="sv-txt-hi" x="207" y="36.5" text-anchor="middle" style="font-size:8px">NON-ROOTED · SAFE</text>
 
-              <!-- Pipeline connectors -->
               <line class="s-ln" x1="86" y1="126" x2="314" y2="126" />
-              <circle class="m3-pulse" cx="62" cy="126" r="5" fill="#ffffff" />
+              <circle class="m3-pulse sv-accent-fill" cx="62" cy="126" r="5" />
 
-              <!-- Node 1: TRIGGER -->
               <g class="m3-node n1">
-                <rect x="20" y="96" width="76" height="60" rx="12" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.3)" />
-                <text x="58" y="123" text-anchor="middle" style="font-size:8px;fill:#fff">TRIGGER</text>
-                <text x="58" y="138" text-anchor="middle" style="font-size:6.5px;fill:rgba(244,244,246,.6)">EVENT</text>
+                <rect class="sv-glass-chip" x="20" y="96" width="76" height="60" rx="12" />
+                <text class="sv-txt-hi" x="58" y="123" text-anchor="middle" style="font-size:8px">TRIGGER</text>
+                <text class="sv-txt-sub" x="58" y="138" text-anchor="middle" style="font-size:6.5px">EVENT</text>
               </g>
-              <!-- Node 2: SHIZUKU / ADB -->
               <g class="m3-node n2">
-                <rect x="114" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" />
-                <text x="153" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">SHIZUKU</text>
-                <text x="153" y="138" text-anchor="middle" style="font-size:6.8px;fill:rgba(244,244,246,.65)">ADB SHELL</text>
+                <rect class="sv-glass-chip" x="114" y="96" width="78" height="60" rx="12" />
+                <text class="sv-txt-hi" x="153" y="122" text-anchor="middle" style="font-size:7.8px">SHIZUKU</text>
+                <text class="sv-txt-sub" x="153" y="138" text-anchor="middle" style="font-size:6.8px">ADB SHELL</text>
               </g>
-              <!-- Node 3: TERMUX / TASKER -->
               <g class="m3-node n3">
-                <rect x="208" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" />
-                <text x="247" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">TERMUX</text>
-                <text x="247" y="138" text-anchor="middle" style="font-size:6.8px;fill:rgba(244,244,246,.65)">TASKER</text>
+                <rect class="sv-glass-chip" x="208" y="96" width="78" height="60" rx="12" />
+                <text class="sv-txt-hi" x="247" y="122" text-anchor="middle" style="font-size:7.8px">TERMUX</text>
+                <text class="sv-txt-sub" x="247" y="138" text-anchor="middle" style="font-size:6.8px">TASKER</text>
               </g>
-              <!-- Node 4: EXECUTED -->
               <g class="m3-node n4">
-                <rect x="302" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.65)" />
-                <text x="341" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">EXECUTED</text>
-                <text x="341" y="138" text-anchor="middle" style="font-size:6.8px;fill:#e4e4ec">0ms DELAY</text>
+                <rect class="sv-glass" x="302" y="96" width="78" height="60" rx="12" />
+                <text class="sv-txt-accent" x="341" y="122" text-anchor="middle" style="font-size:7.8px">EXECUTED</text>
+                <text class="sv-txt-sub" x="341" y="138" text-anchor="middle" style="font-size:6.8px">0ms DELAY</text>
               </g>
 
-              <!-- Terminal status strip -->
-              <rect x="36" y="184" width="328" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.15)" />
-              <circle cx="54" cy="206" r="4" fill="#f4f4f6" class="m3-dot" />
-              <text x="68" y="209" style="font-size:7.8px;fill:rgba(244,244,246,.8)">$ rish -c &quot;automation.dispatch --no-root --verified&quot;</text>
+              <rect class="sv-card" x="36" y="184" width="328" height="44" rx="10" />
+              <circle class="m3-dot sv-accent-fill" cx="54" cy="206" r="4" />
+              <text class="sv-txt-hi" x="68" y="209" style="font-size:7.8px">$ rish -c &quot;automation.dispatch --no-root --verified&quot;</text>
             </svg>
 
             <!-- Scene 4: Password-Free Social Growth Funnel + IG / TT / YT / X Counters -->
             <svg class="cscene" viewBox="0 0 400 260">
-              <!-- Top 3-step funnel pills -->
               <g class="m4-step st1">
-                <rect x="18" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.38)" />
-                <text x="74" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">PROFILE LINK ONLY</text>
+                <rect class="sv-glass-chip" x="18" y="26" width="112" height="32" rx="16" />
+                <text class="sv-txt-hi" x="74" y="45" text-anchor="middle" style="font-size:7.2px">PROFILE LINK ONLY</text>
               </g>
               <line class="s-ln" x1="130" y1="42" x2="144" y2="42" />
               <g class="m4-step st2">
-                <rect x="144" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.38)" />
-                <text x="200" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">NO LOGIN NEEDED</text>
+                <rect class="sv-glass-chip" x="144" y="26" width="112" height="32" rx="16" />
+                <text class="sv-txt-hi" x="200" y="45" text-anchor="middle" style="font-size:7.2px">NO LOGIN NEEDED</text>
               </g>
               <line class="s-ln" x1="256" y1="42" x2="270" y2="42" />
               <g class="m4-step st3">
-                <rect x="270" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.65)" />
-                <text x="326" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">ORGANIC REACH</text>
+                <rect class="sv-glass" x="270" y="26" width="112" height="32" rx="16" />
+                <text class="sv-txt-accent" x="326" y="45" text-anchor="middle" style="font-size:7.2px">ORGANIC REACH</text>
               </g>
 
-              <!-- Rising Platform Bars (IG, TT, YT, X) -->
               <line class="s-ln" x1="32" y1="212" x2="368" y2="212" />
 
               <g transform="translate(52,84)">
-                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
-                <rect class="m4-col c1" x="10" y="34" width="34" height="94" rx="6" fill="rgba(255,255,255,.85)" />
-                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+24K</text>
-                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">IG</text>
+                <rect class="sv-card" x="0" y="0" width="54" height="128" rx="10" />
+                <rect class="m4-col c1 sv-accent-fill" x="10" y="34" width="34" height="94" rx="6" />
+                <text class="sv-txt-hi" x="27" y="20" text-anchor="middle" style="font-size:8px">+24K</text>
+                <text class="sv-txt-sub" x="27" y="146" text-anchor="middle" style="font-size:8.5px">IG</text>
               </g>
 
               <g transform="translate(132,84)">
-                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
-                <rect class="m4-col c2" x="10" y="24" width="34" height="104" rx="6" fill="rgba(255,255,255,.95)" />
-                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+85K</text>
-                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">TT</text>
+                <rect class="sv-card" x="0" y="0" width="54" height="128" rx="10" />
+                <rect class="m4-col c2 sv-accent-fill" x="10" y="24" width="34" height="104" rx="6" />
+                <text class="sv-txt-hi" x="27" y="20" text-anchor="middle" style="font-size:8px">+85K</text>
+                <text class="sv-txt-sub" x="27" y="146" text-anchor="middle" style="font-size:8.5px">TT</text>
               </g>
 
               <g transform="translate(212,84)">
-                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
-                <rect class="m4-col c3" x="10" y="42" width="34" height="86" rx="6" fill="rgba(255,255,255,.78)" />
-                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+40K</text>
-                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">YT</text>
+                <rect class="sv-card" x="0" y="0" width="54" height="128" rx="10" />
+                <rect class="m4-col c3 sv-accent-soft-fill" x="10" y="42" width="34" height="86" rx="6" />
+                <text class="sv-txt-hi" x="27" y="20" text-anchor="middle" style="font-size:8px">+40K</text>
+                <text class="sv-txt-sub" x="27" y="146" text-anchor="middle" style="font-size:8.5px">YT</text>
               </g>
 
               <g transform="translate(292,84)">
-                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
-                <rect class="m4-col c4" x="10" y="52" width="34" height="76" rx="6" fill="rgba(255,255,255,.68)" />
-                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+18K</text>
-                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">X</text>
+                <rect class="sv-card" x="0" y="0" width="54" height="128" rx="10" />
+                <rect class="m4-col c4 sv-accent-soft-fill" x="10" y="52" width="34" height="76" rx="6" />
+                <text class="sv-txt-hi" x="27" y="20" text-anchor="middle" style="font-size:8px">+18K</text>
+                <text class="sv-txt-sub" x="27" y="146" text-anchor="middle" style="font-size:8.5px">X</text>
               </g>
 
-              <text x="200" y="248" text-anchor="middle" style="font-size:7.5px;fill:rgba(244,244,246,.5)">FIVERR · ZOHAIB13A · ZERO PASSWORDS EVER</text>
+              <text class="sv-txt-sub" x="200" y="248" text-anchor="middle" style="font-size:7.5px">FIVERR · ZOHAIB13A · ZERO PASSWORDS EVER</text>
             </svg>
           </div>
+
+          <!-- Compact Touch Quick-Tabs for Instant Preview Switching -->
+          <div class="service-tabs" id="serviceTabs" role="tablist" aria-label="Service preview switcher">
+            <button class="svc-tab is-active" type="button" data-svc="0" role="tab" aria-selected="true">01 Native</button>
+            <button class="svc-tab" type="button" data-svc="1" role="tab" aria-selected="false">02 Cross-App</button>
+            <button class="svc-tab" type="button" data-svc="2" role="tab" aria-selected="false">03 Automate</button>
+            <button class="svc-tab" type="button" data-svc="3" role="tab" aria-selected="false">04 Grow</button>
+          </div>
+
           <p class="sign"><b id="signText">Liquid Glass Android UI &amp; Shizuku</b><span id="signStep">Service 01 of 04</span></p>
           <p class="hint">Hover or tap a service to play its interactive preview.</p>
         </div>
@@ -393,7 +462,7 @@
   <section class="room" id="projects">
     <div class="wrap">
       <div class="studio-layout">
-        <div class="studio-intro">
+        <div class="studio-intro reveal">
           <p class="eyebrow">Inside the Studio · All Projects &amp; Repositories</p>
           <h2>Crafted in code.<br><em>Built for real use.</em></h2>
           <p>No bloated agencies or handoffs. Every Android app, cross-platform build, automation script, and growth campaign is engineered directly by me — alongside running my own tech storefront, <a class="inline-link" data-storefront-link href="https://premiumphones.pk" target="_blank" rel="noopener">PremiumPhones.pk</a>.</p>
@@ -409,7 +478,6 @@
         </div>
 
         <div class="studio-board" id="studioBoard">
-          <!-- Frosted Glass Whiteboard / Terminal Header -->
           <div class="studio-header">
             <div class="studio-live-pill">
               <span class="live-dot" aria-hidden="true"></span>
@@ -418,18 +486,15 @@
             <p class="studio-manifesto" id="studioManifesto">Clean code. Liquid glass. Real growth.</p>
           </div>
 
-          <!-- Morphing Glass Category Filter Pills -->
           <div class="studio-filters" id="studioFilters" role="tablist" aria-label="Filter projects">
-            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-pill" type="button" data-filter="android" role="tab" aria-selected="false">Android / Kotlin</button>
-            <button class="filter-pill" type="button" data-filter="react-native" role="tab" aria-selected="false">React Native</button>
-            <button class="filter-pill" type="button" data-filter="ventures" role="tab" aria-selected="false">Tools &amp; Ventures</button>
+            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="fp-count" data-count-for="all">11</span></button>
+            <button class="filter-pill" type="button" data-filter="android" role="tab" aria-selected="false">Android / Kotlin <span class="fp-count" data-count-for="android">8</span></button>
+            <button class="filter-pill" type="button" data-filter="react-native" role="tab" aria-selected="false">React Native <span class="fp-count" data-count-for="react-native">2</span></button>
+            <button class="filter-pill" type="button" data-filter="ventures" role="tab" aria-selected="false">Tools &amp; Ventures <span class="fp-count" data-count-for="ventures">1</span></button>
           </div>
 
-          <!-- Dynamic Frosted-Glass Repositories & Projects Grid -->
           <div class="repo-grid" id="repoGrid" aria-live="polite"></div>
 
-          <!-- Bottom Live Status Bar -->
           <div class="studio-footer">
             <p class="studio-status" id="studioStatus">11 Active Projects &amp; Repos · Open for Select Client Work</p>
             <a class="studio-gh-btn" data-github-link href="https://github.com/Zohaib-13a" target="_blank" rel="noopener">Explore GitHub Profile →</a>
@@ -443,6 +508,7 @@
   <section class="earth" id="location">
     <div class="stage">
       <canvas id="globe" aria-hidden="true"></canvas>
+      <div class="earth-scrim" aria-hidden="true"></div>
       <p class="earth-top eyebrow" id="earthTopLabel">Based in Pakistan · Serving Clients Globally</p>
       <div class="earth-copy" id="earthCopy">
         <p class="eyebrow" id="locEyebrow">Based in Pakistan · Serving Clients Globally</p>
@@ -463,7 +529,7 @@
   <!-- ================= CONTACT ================= -->
   <section class="enroll" id="contact">
     <div class="wrap">
-      <div class="card">
+      <div class="card reveal">
         <div>
           <p class="eyebrow">Direct Contact</p>
           <h2>Let's build or grow your <em>next project.</em></h2>
@@ -489,7 +555,7 @@
         </div>
       </div>
 
-      <!-- 5 Direct Action Cards -->
+      <!-- Balanced 2 Primary + 3 Direct Action Cards with Icons -->
       <div class="action-grid" id="actionGrid"></div>
     </div>
   </section>

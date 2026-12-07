@@ -5,6 +5,7 @@
   const CONTACT = CFG.contact || {};
   const LOC = CFG.location || {};
   const STUDIO = CFG.studio || {};
+  const PALETTES = Array.isArray(CFG.palettes) ? CFG.palettes : [];
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -27,7 +28,156 @@
   const waHrefWithMsg = (msg) => `${waBase}?text=${encodeURIComponent(msg)}`;
 
   /* ========================================================================
-     0. Hydrate Brand, Links, Contact Cards & Footer from SITE_CONFIG
+     0. Dual Dark/Light Palette Studio + Mobile Nav Drawer
+     ======================================================================== */
+  let currentPaletteId = CFG.defaultPalette || 'obsidian-mono';
+  let currentMode = CFG.defaultMode || 'dark';
+  try {
+    const savedPal = localStorage.getItem('dz_palette');
+    const savedMode = localStorage.getItem('dz_mode');
+    if (savedPal && PALETTES.some((p) => p.id === savedPal)) currentPaletteId = savedPal;
+    if (savedMode === 'dark' || savedMode === 'light') currentMode = savedMode;
+  } catch (_) {}
+
+  function getActivePaletteObj() {
+    return PALETTES.find((p) => p.id === currentPaletteId) || PALETTES[0];
+  }
+
+  function getActiveCanvasTheme() {
+    const pal = getActivePaletteObj();
+    if (pal && pal.canvas && pal.canvas[currentMode]) {
+      return pal.canvas[currentMode];
+    }
+    return {
+      bg: '#070709', globeTop: '#25252e', globeBot: '#0d0d12', atmo: 'rgba(255,255,255,.22)',
+      stroke: 'rgba(255,255,255,.30)', halo: 'rgba(255,255,255,.30)', dotBase: '#a1a1b0', dotHot: '#ffffff',
+      marker: '#ffffff', label: '#f4f4f6', padFill: 'rgba(255,255,255,.14)',
+      podium: ['#353540', '#454552', '#525260'], tower: ['#22222a', '#2c2c36', '#383844'],
+      cap: ['#25252e', '#32323d', '#484856'], winLit: '#e4e4ec', winDim: '#1b1b22',
+      signBg: '#f4f4f6', signText: '#09090b', signGlow: '#ffffff', doorAccent: '#d4d4dc',
+      citySideA: '#121217', citySideB: '#1a1a22', cityTop: '#21212a', cityLot: 'rgba(255,255,255,.06)',
+      cityStroke: 'rgba(255,255,255,.20)', pinFill: '#ffffff', pinHole: '#09090b', noteSub: '#d4d4dc'
+    };
+  }
+
+  const themeToggle = $('#themeToggle');
+  const themePopover = $('#themePopover');
+  const themeClose = $('#themeClose');
+  const paletteGrid = $('#paletteGrid');
+  const modeQuickToggle = $('#modeQuickToggle');
+  const modeDarkBtn = $('#modeDarkBtn');
+  const modeLightBtn = $('#modeLightBtn');
+  const activePaletteLabel = $('#activePaletteLabel');
+
+  const menuToggle = $('#menuToggle');
+  const mobileMenu = $('#mobileMenu');
+
+  function renderPaletteCards() {
+    if (!paletteGrid) return;
+    paletteGrid.innerHTML = '';
+    PALETTES.forEach((pal) => {
+      const selected = pal.id === currentPaletteId;
+      const sw = (pal.swatches && pal.swatches[currentMode]) || ['#09090c', '#ffffff'];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pal-card' + (selected ? ' is-active' : '');
+      btn.setAttribute('aria-pressed', String(selected));
+      btn.innerHTML =
+        `<div class="pal-swatches">` +
+        `<span class="pal-sw" style="background:${sw[0]}"></span>` +
+        `<span class="pal-sw" style="background:${sw[1]}"></span>` +
+        (selected ? '<span class="pal-check">✓</span>' : '') +
+        `</div>` +
+        `<span class="pal-name">${pal.name}</span>` +
+        `<span class="pal-tag">${pal.tagline}</span>`;
+      btn.addEventListener('click', () => {
+        applyTheme(pal.id, currentMode);
+      });
+      paletteGrid.append(btn);
+    });
+  }
+
+  function applyTheme(paletteId, mode) {
+    currentPaletteId = paletteId;
+    currentMode = mode === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-palette', currentPaletteId);
+    document.documentElement.setAttribute('data-mode', currentMode);
+    try {
+      localStorage.setItem('dz_palette', currentPaletteId);
+      localStorage.setItem('dz_mode', currentMode);
+    } catch (_) {}
+
+    const pal = getActivePaletteObj();
+    if (activePaletteLabel && pal) {
+      activePaletteLabel.textContent = pal.name.split(' ')[0];
+    }
+    if (modeDarkBtn) modeDarkBtn.classList.toggle('is-active', currentMode === 'dark');
+    if (modeLightBtn) modeLightBtn.classList.toggle('is-active', currentMode === 'light');
+    renderPaletteCards();
+  }
+
+  function setPopoverOpen(open) {
+    if (!themePopover || !themeToggle) return;
+    themePopover.hidden = !open;
+    themeToggle.setAttribute('aria-expanded', String(open));
+    if (open) setMobileMenuOpen(false);
+  }
+
+  function setMobileMenuOpen(open) {
+    if (!mobileMenu || !menuToggle) return;
+    mobileMenu.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    if (open) setPopoverOpen(false);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopoverOpen(themePopover.hidden);
+    });
+  }
+  if (themeClose) {
+    themeClose.addEventListener('click', () => setPopoverOpen(false));
+  }
+  if (modeQuickToggle) {
+    modeQuickToggle.addEventListener('click', () => {
+      applyTheme(currentPaletteId, currentMode === 'dark' ? 'light' : 'dark');
+    });
+  }
+  if (modeDarkBtn) modeDarkBtn.addEventListener('click', () => applyTheme(currentPaletteId, 'dark'));
+  if (modeLightBtn) modeLightBtn.addEventListener('click', () => applyTheme(currentPaletteId, 'light'));
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobileMenuOpen(mobileMenu.hidden);
+    });
+  }
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (themePopover && !themePopover.hidden && !themePopover.contains(e.target) && e.target !== themeToggle) {
+      setPopoverOpen(false);
+    }
+    if (mobileMenu && !mobileMenu.hidden && !mobileMenu.contains(e.target) && e.target !== menuToggle) {
+      setMobileMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setPopoverOpen(false);
+      setMobileMenuOpen(false);
+    }
+  });
+
+  applyTheme(currentPaletteId, currentMode);
+
+  /* ========================================================================
+     1. Hydrate Brand, Links, Icon Contact Cards & Footer from SITE_CONFIG
      ======================================================================== */
   (function hydrateConfig() {
     const brandName = CFG.brandName || 'DearZohaib';
@@ -57,10 +207,7 @@
     const marqEl = $('#marq');
     if (marqEl) marqEl.innerHTML = Array(4).fill(tagline).join(' &nbsp; ');
 
-    if ($('#studioManifesto') && STUDIO.liveBanner) {
-      $('#studioManifesto').textContent = STUDIO.liveBanner;
-    }
-
+    if ($('#studioManifesto') && STUDIO.liveBanner) $('#studioManifesto').textContent = STUDIO.liveBanner;
     if ($('#earthTopLabel') && LOC.eyebrow) $('#earthTopLabel').textContent = LOC.eyebrow;
     if ($('#locEyebrow') && LOC.eyebrow) $('#locEyebrow').textContent = LOC.eyebrow;
     if ($('#locSubLabel') && LOC.label) $('#locSubLabel').textContent = LOC.label;
@@ -81,53 +228,39 @@
       $('#copyrightLine').textContent = `© ${CFG.copyrightYear || '2026'} ${founder} · ${domainDisplay}. All rights reserved.`;
     }
 
-    // Build 5 Direct Contact Action Cards
+    // 5 Balanced Direct Action Cards (2 Featured + 3 Secondary) with Inline SVG Icons
     const actionGrid = $('#actionGrid');
     if (actionGrid) {
+      const ICONS = {
+        wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>',
+        fiverr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+        github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+        email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+        store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>'
+      };
+
       const actions = [
-        {
-          kicker: 'WhatsApp',
-          label: `Message on WhatsApp · ${phoneDisplay}`,
-          href: waHrefWithMsg(waPrefill),
-          external: true
-        },
-        {
-          kicker: 'Fiverr',
-          label: `Hire on Fiverr · ${CONTACT.fiverrUsername || 'zohaib13a'}`,
-          href: fiverrUrl,
-          external: true
-        },
-        {
-          kicker: 'GitHub',
-          label: `GitHub · ${CONTACT.githubUsername || 'Zohaib-13a'}`,
-          href: ghUrl,
-          external: true
-        },
-        {
-          kicker: 'Email',
-          label: `Email · ${email}`,
-          href: emailUrl,
-          external: false
-        },
-        {
-          kicker: 'Storefront',
-          label: `Storefront · ${storeName}`,
-          href: storeUrl,
-          external: true
-        }
+        { kicker: 'WhatsApp · Direct', label: `Message on WhatsApp · ${phoneDisplay}`, href: waHrefWithMsg(waPrefill), external: true, featured: true, icon: ICONS.wa },
+        { kicker: 'Fiverr · Verified Orders', label: `Hire on Fiverr · ${CONTACT.fiverrUsername || 'zohaib13a'}`, href: fiverrUrl, external: true, featured: true, icon: ICONS.fiverr },
+        { kicker: 'GitHub', label: `GitHub · ${CONTACT.githubUsername || 'Zohaib-13a'}`, href: ghUrl, external: true, featured: false, icon: ICONS.github },
+        { kicker: 'Email', label: email, href: emailUrl, external: false, featured: false, icon: ICONS.email },
+        { kicker: 'Storefront', label: storeName, href: storeUrl, external: true, featured: false, icon: ICONS.store }
       ];
 
       actionGrid.innerHTML = '';
       actions.forEach((item) => {
         const a = document.createElement('a');
-        a.className = 'action-card';
+        a.className = 'action-card' + (item.featured ? ' is-featured' : '');
         a.href = item.href;
         if (item.external) {
           a.target = '_blank';
           a.rel = 'noopener';
         }
         a.innerHTML =
+          `<div class="action-top">` +
+          `<span class="action-icon" aria-hidden="true">${item.icon}</span>` +
           `<span class="action-kicker">${item.kicker}</span>` +
+          `</div>` +
           `<span class="action-main"><span>${item.label}</span><span class="action-arrow" aria-hidden="true">→</span></span>`;
         actionGrid.append(a);
       });
@@ -135,7 +268,30 @@
   })();
 
   /* ========================================================================
-     1. CSS-3D Primitives (Titanium Laptop + 4 Monochrome Glass Devices)
+     2. Smooth Scroll-Reveal Observer
+     ======================================================================== */
+  (function initReveals() {
+    const nodes = $$('.reveal');
+    if (still || typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((n) => n.classList.add('is-shown'));
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-shown');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    nodes.forEach((n) => obs.observe(n));
+  })();
+
+  /* ========================================================================
+     3. CSS-3D Primitives (Theme-Reactive Laptop + 4 Liquid Glass Devices)
      ======================================================================== */
   function face(w, h, cls, tf) {
     const d = el('f ' + cls);
@@ -174,7 +330,6 @@
     return g;
   }
 
-  /* Build 3D Titanium Laptop with Delivery Pipeline Screen */
   const monogram = CFG.monogram || 'DZ';
   const rig = $('#rig');
   const base = box(440, 14, 300, 'lp-base');
@@ -201,7 +356,6 @@
   lidPivot.append(lid, beam);
   rig.append(base, lidPivot);
 
-  /* Build 4 Floating 3D Liquid Glass Modules */
   const devicesEl = $('#devices');
   const deviceSpecs = [
     { w: 94, h: 158, d: 14, tag: '01 · NATIVE', title: 'Kotlin & Compose', bars: [84, 62, 92], pill: 'LIQUID GLASS' },
@@ -217,7 +371,7 @@
   });
 
   /* ========================================================================
-     2. Hero Scroll Choreography (Split Curtain + Laptop Boot + 4 3D Modules)
+     4. Hero Scroll Choreography (Split Curtain + 6-Dot Rail + Laptop + Devices)
      ======================================================================== */
   const hero = $('#top');
   const world = $('#world');
@@ -225,6 +379,7 @@
   const scene = $('#scene');
   const shadow = $('#shadow');
   const panels = $$('.hero .panel');
+  const heroDots = $$('#heroDots i');
   const heroBg = $('.hero-bg');
   const heroProg = $('#heroProg');
   const pulse = $('#pulse');
@@ -250,22 +405,20 @@
     const p = hpS;
     const t = still ? 0 : (now - t0) / 1000;
 
-    // Split-Curtain Monogram Reveal (DZ | DZ) parts open smoothly on scroll
-    const curtainOpen = ease(clamp(p / 0.075));
+    // Faster, crisper Split-Curtain Monogram Reveal (DZ | DZ)
+    const curtainOpen = ease(clamp(p / 0.055));
     if (curtain && curtainLeft && curtainRight && curtainSeam) {
       const shift = curtainOpen * 106;
       curtainLeft.style.transform = `translate3d(${-shift}%,0,0)`;
       curtainRight.style.transform = `translate3d(${shift}%,0,0)`;
-      const cAlpha = 1 - clamp((curtainOpen - 0.55) / 0.45);
-      curtain.style.opacity = cAlpha;
-      curtainSeam.style.opacity = 1 - clamp(curtainOpen * 2.4);
+      curtain.style.opacity = 1 - clamp((curtainOpen - 0.5) / 0.5);
+      curtainSeam.style.opacity = 1 - clamp(curtainOpen * 2.6);
     }
-    if (scrollHint) {
-      scrollHint.style.opacity = 1 - clamp(p / 0.06);
-    }
+    if (scrollHint) scrollHint.style.opacity = 1 - clamp(p / 0.05);
 
-    // Choreographed copy panels
+    // Choreographed copy panels + 6-dot progress rail
     const fade = 0.028;
+    let activeStepIdx = 0;
     panels.forEach((pn, i) => {
       const a = SEG[i];
       const b = SEG[i + 1];
@@ -273,17 +426,18 @@
         (i === 0 ? 1 : clamp((p - a) / fade)) *
         (i === panels.length - 1 ? 1 : clamp((b - p) / fade));
       pn.style.opacity = op;
-      pn.style.transform = `translate3d(0,${(1 - op) * (p < (a + b) / 2 ? 26 : -26)}px,0)`;
+      pn.style.transform = `translate3d(0,${(1 - op) * (p < (a + b) / 2 ? 24 : -24)}px,0)`;
       pn.classList.toggle('is-on', op > 0.5);
+      if (op > 0.5) activeStepIdx = i;
     });
+    heroDots.forEach((dot, i) => dot.classList.toggle('is-on', i === activeStepIdx));
     heroProg.style.transform = `scaleX(${p})`;
 
-    // 3D Stage camera placement
     const sc = mobile
       ? clamp(vw / 760, 0.45, 0.60)
       : clamp(Math.min(vw / 1500, vh / 880), 0.55, 1.06);
     const wx = mobile ? vw * 0.5 : vw * 0.72;
-    const wy = mobile ? vh * 0.35 : vh * 0.60;
+    const wy = mobile ? vh * 0.34 : vh * 0.60;
     scene.style.perspectiveOrigin = `${wx}px ${wy}px`;
     heroBg.style.setProperty('--gx', (wx / vw) * 100 + '%');
     heroBg.style.setProperty('--gy', (wy / vh) * 100 + '%');
@@ -292,12 +446,11 @@
     world.style.transform = `translate3d(${wx}px,${wy}px,0) scale(${sc})`;
     tilt.style.transform = 'rotateX(-18deg)';
 
-    // Laptop spin, lid opening, boot sequence & glow
     const spin = ease(clamp((p - 0.21) / 0.11));
     const sway = p > SEG[2] ? Math.sin(((p - SEG[2]) / (1 - SEG[2])) * Math.PI * 3) * 24 : 0;
     const yaw = -28 + spin * 360 + sway + Math.sin(t * 0.7) * 4;
-    const open = ease(clamp((p - 0.05) / 0.09));
-    const on = clamp((p - 0.15) / 0.055);
+    const open = ease(clamp((p - 0.045) / 0.09));
+    const on = clamp((p - 0.145) / 0.055);
     const lit = clamp((on - 0.35) * 2);
     const lidA = lerp(-90, 12, open) + (open > 0.99 ? Math.sin(t * 0.9) * 1.5 : 0);
 
@@ -309,16 +462,15 @@
 
     pulse.style.opacity = Math.sin(on * Math.PI) * 0.85;
     pulse.style.transform = `translateY(30px) rotateX(90deg) scale(${0.2 + on * 1.6})`;
-    heroBg.style.setProperty('--ga', 0.05 + 0.14 * lit);
+    heroBg.style.setProperty('--ga', 0.06 + 0.14 * lit);
 
     rig.style.transform = `translate3d(0,${bob}px,0) rotateY(${yaw}deg) rotateZ(${Math.sin(t * 0.8) * 1.4}deg)`;
     lidPivot.style.transform = `translate3d(0,-7px,-150px) rotateX(${lidA}deg)`;
-    shadow.style.opacity = 0.75 - bob / 60;
+    shadow.style.opacity = 0.72 - bob / 60;
 
-    // 4 Floating Liquid Glass Devices emerging from laptop screen
     const ya = (yaw * Math.PI) / 180;
     const S = [-150 * Math.sin(ya), -150 + bob, -150 * Math.cos(ya)];
-    const feat = mobile ? [0, -205, 165] : [-280, -210, 150];
+    const feat = mobile ? [0, -200, 165] : [-280, -210, 150];
     let glow = 0;
 
     devices.forEach((dev, i) => {
@@ -330,21 +482,19 @@
       const park = [(-1.5 + i) * 145, -365, -200];
       const pos = [0, 1, 2].map((j) => lerp(lerp(S[j], feat[j], e), park[j], k));
       const arc = Math.sin(e * Math.PI) * -68 * (1 - k);
-      const s = lerp(lerp(0.08, mobile ? 1.05 : 1.16, e), 0.64, k);
+      const s = lerp(lerp(0.08, mobile ? 1.02 : 1.16, e), 0.64, k);
       const fl = Math.sin(t * 1.15 + i * 1.7) * 6 * e;
 
       dev.style.opacity = clamp(lt * 14);
       dev.style.transform = `translate3d(${pos[0]}px,${pos[1] + arc + fl}px,${pos[2]}px) scale(${s}) rotateY(${-26 + e * 380 + Math.sin(t * 0.9 + i) * 14}deg)`;
-      if (lt > 0 && lt < 0.5) {
-        glow = Math.max(glow, Math.sin(clamp(lt / 0.5) * Math.PI));
-      }
+      if (lt > 0 && lt < 0.5) glow = Math.max(glow, Math.sin(clamp(lt / 0.5) * Math.PI));
     });
 
     beam.style.opacity = glow * 0.85;
   }
 
   /* ========================================================================
-     3. About Section (Kinetic Marquee + 4-Column 3D Metrics Deck)
+     5. About Section (Kinetic Marquee + 4-Column Metrics Deck)
      ======================================================================== */
   const about = $('#about');
   const deck = $('#deck');
@@ -388,10 +538,11 @@
   ).observe(about);
 
   /* ========================================================================
-     4. Interactive 4-Module Services Stage (Desktop Hover + Mobile Tap + Auto-Cycle)
+     6. Interactive 4-Module Services Stage (Hover + Tap + Quick-Tabs + Auto-Cycle)
      ======================================================================== */
   const servicesSec = $('#services');
   const mods = $$('.mod');
+  const svcTabs = $$('#serviceTabs .svc-tab');
   const modList = $('#mods');
   const routeFill = $('#routeFill');
   const scenes = $$('.cscene');
@@ -419,6 +570,11 @@
       m.classList.toggle('is-active', i === idx);
       m.classList.toggle('is-done', i < idx);
     });
+    svcTabs.forEach((tab, i) => {
+      const on = i === idx;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', String(on));
+    });
     if ($('#signText')) $('#signText').textContent = serviceMeta[idx].sign;
     if ($('#signStep')) $('#signStep').textContent = `Service 0${idx + 1} of 04`;
   }
@@ -432,9 +588,7 @@
       }
     });
     m.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') {
-        hoverIdx = -1;
-      }
+      if (e.pointerType === 'mouse') hoverIdx = -1;
     });
     m.addEventListener('click', () => {
       userInteracted = true;
@@ -451,6 +605,15 @@
     });
   });
 
+  svcTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const idx = Number(tab.dataset.svc || 0);
+      userInteracted = true;
+      manualIdx = idx;
+      applyService(idx);
+    });
+  });
+
   function courseFrame(now) {
     const sr = servicesSec.getBoundingClientRect();
     const inView = sr.bottom > 0 && sr.top < innerHeight;
@@ -460,7 +623,6 @@
 
     if (!inView) return;
 
-    // Gentle auto-cycle until the visitor hovers or taps a service card
     if (!userInteracted && !still && now - lastAutoSwitch > 4200) {
       autoIdx = (autoIdx + 1) % mods.length;
       lastAutoSwitch = now;
@@ -488,7 +650,7 @@
   }
 
   /* ========================================================================
-     5. Inside the Studio · All Projects & Repositories + Live GitHub Sync
+     7. Inside the Studio · Repos Grid + Live Filter Counts + GitHub API Sync
      ======================================================================== */
   const repoGrid = $('#repoGrid');
   const studioStatus = $('#studioStatus');
@@ -496,20 +658,40 @@
   let activeFilter = 'all';
   let allProjects = Array.isArray(CFG.projects) ? CFG.projects.map((p) => ({ ...p })) : [];
 
+  const LANG_COLORS = {
+    kotlin: '#a78bfa',
+    typescript: '#38bdf8',
+    javascript: '#facc15',
+    venture: '#34d399'
+  };
+
   function inferCategory(repo) {
     const lang = (repo.language || '').toLowerCase();
     const name = (repo.name || '').toLowerCase();
     if (name.includes('coparent') || name.includes('loan') || lang === 'typescript' || lang === 'javascript') {
       return 'react-native';
     }
-    if (lang === 'kotlin' || lang === 'java') {
-      return 'android';
-    }
+    if (lang === 'kotlin' || lang === 'java') return 'android';
     return 'ventures';
+  }
+
+  function updateFilterCounts() {
+    const counts = {
+      all: allProjects.length,
+      android: allProjects.filter((p) => p.category === 'android').length,
+      'react-native': allProjects.filter((p) => p.category === 'react-native').length,
+      ventures: allProjects.filter((p) => p.category === 'ventures').length
+    };
+    $$('[data-count-for]').forEach((elCount) => {
+      const key = elCount.dataset.countFor;
+      if (key in counts) elCount.textContent = String(counts[key]);
+    });
   }
 
   function renderProjects() {
     if (!repoGrid) return;
+    updateFilterCounts();
+
     const visible =
       activeFilter === 'all'
         ? allProjects
@@ -540,12 +722,15 @@
         ctaText = 'Request Demo →';
       }
 
+      const langKey = (proj.language || '').toLowerCase();
+      const dotColor = LANG_COLORS[langKey] || 'var(--accent)';
+
       card.innerHTML =
         `<div class="repo-top">` +
         `<h3 class="repo-name">${proj.name}</h3>` +
         badgeHtml +
         `</div>` +
-        `<div class="repo-stack">${proj.stack || proj.language || 'Software'}</div>` +
+        `<div class="repo-stack"><span class="lang-dot" style="background:${dotColor}"></span><span>${proj.stack || proj.language || 'Software'}</span></div>` +
         `<p class="repo-desc">${proj.description || 'Engineered directly by Muhammad Zohaib.'}</p>` +
         `<a class="repo-cta" href="${ctaHref}" target="_blank" rel="noopener">${ctaText}</a>`;
       repoGrid.append(card);
@@ -571,7 +756,6 @@
 
   renderProjects();
 
-  // Live GitHub Public Repo Sync (merges new public repos gracefully; falls back cleanly if offline)
   (async function syncGitHubRepos() {
     const apiUrl = CONTACT.githubApiUrl;
     if (!apiUrl || typeof fetch !== 'function') return;
@@ -615,13 +799,11 @@
       });
 
       if (changed) renderProjects();
-    } catch (_) {
-      // Offline or GitHub API rate limit — static config.js list already rendered
-    }
+    } catch (_) {}
   })();
 
   /* ========================================================================
-     6. Contact Section (Auto-Typing WhatsApp Bubble)
+     8. Contact Section (Auto-Typing WhatsApp Bubble)
      ======================================================================== */
   const typed = $('#typed');
   let ty = 0;
@@ -646,7 +828,7 @@
   }
 
   /* ========================================================================
-     7. Scroll-Pinned 3D Monochrome Globe -> Liaquatpur, Punjab Studio Zoom
+     9. Palette-Synced 3D Globe -> Liaquatpur, Punjab Studio Zoom (Dark & Light)
      ======================================================================== */
   const LAND = [
     [[-168,66],[-162,70],[-150,71],[-130,70],[-115,69],[-100,68],[-95,72],[-82,73],[-80,68],[-90,64],[-93,58],[-82,54],[-79,52],[-78,58],[-72,62],[-65,60],[-60,55],[-56,52],[-60,47],[-65,45],[-70,43],[-74,40],[-76,35],[-81,31],[-80,26],[-82,29],[-85,30],[-90,29],[-94,29],[-97,26],[-97,20],[-94,18],[-90,21],[-87,21],[-88,16],[-83,15],[-83,10],[-78,9],[-80,7],[-85,10],[-92,15],[-97,16],[-105,20],[-108,25],[-112,30],[-117,33],[-121,35],[-124,40],[-124,47],[-128,51],[-134,57],[-140,60],[-148,60],[-153,58],[-160,55],[-165,60],[-166,64]],
@@ -774,6 +956,8 @@
     if (r.bottom < -50 || r.top > innerHeight + 50) return;
     if (cv.clientWidth !== cw || cv.clientHeight !== ch) sizeCanvas();
 
+    const CT = getActiveCanvasTheme();
+
     ep = clamp(-r.top / Math.max(1, r.height - ch));
     epS = still ? ep : epS + (ep - epS) * 0.14;
     const p = epS;
@@ -808,7 +992,7 @@
     };
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#070709';
+    ctx.fillStyle = CT.bg;
     ctx.fillRect(0, 0, cv.width, cv.height);
 
     const globeA = 1 - clamp((zoom - 30) / 50);
@@ -816,33 +1000,32 @@
     if (globeA > 0) {
       ctx.globalAlpha = globeA;
       let g = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.22);
-      g.addColorStop(0, 'rgba(255,255,255,.22)');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
+      g.addColorStop(0, CT.atmo);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
       ctx.fill();
 
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, '#23232c');
-      g.addColorStop(1, '#0d0d12');
+      g.addColorStop(0, CT.globeTop);
+      g.addColorStop(1, CT.globeBot);
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      ctx.strokeStyle = CT.stroke;
       ctx.lineWidth = dpr;
       ctx.stroke();
 
-      // Regional glow around Pakistan
       const hq = proj(vec(HOME.lon - 2.0, HOME.lat + 0.5));
       const ha = (1 - clamp((zoom - 2.5) / 5)) * clamp(hq[2] * 3);
       if (ha > 0) {
         const hx = cx + hq[0] * R;
         const hy = cy - hq[1] * R;
         g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R * 0.3);
-        g.addColorStop(0, 'rgba(255,255,255,.32)');
-        g.addColorStop(1, 'rgba(255,255,255,0)');
+        g.addColorStop(0, CT.halo);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.globalAlpha = globeA * ha;
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -863,7 +1046,7 @@
           const x = cx + q[0] * R;
           const y = cy - q[1] * R;
           if (x < -pad || y < -pad || x > W + pad || y > H + pad) continue;
-          ctx.fillStyle = hot ? '#ffffff' : '#a1a1b0';
+          ctx.fillStyle = hot ? CT.dotHot : CT.dotBase;
           ctx.globalAlpha = globeA * a * (hot ? 1 : 0.28 + 0.52 * q[2]);
           const s = size * (hot ? 1.2 : 1);
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
@@ -880,27 +1063,26 @@
       );
       drawDots(L2, dpr * (1 + 0.4 * lz), clamp((zoom - 12) / 10) * 0.8, clamp((zoom - 12) / 10));
 
-      // Liaquatpur coordinate marker
       const q = proj(vec(HOME.lon, HOME.lat));
       if (q[2] > 0.05) {
         const x = cx + q[0] * R;
         const y = cy - q[1] * R;
         const pRing = (t * 0.8) % 1;
         ctx.globalAlpha = globeA * (1 - pRing);
-        ctx.strokeStyle = '#ffffff';
+        ctx.strokeStyle = CT.marker;
         ctx.lineWidth = 1.5 * dpr;
         ctx.beginPath();
         ctx.arc(x, y, (6 + pRing * 24) * dpr, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.globalAlpha = globeA;
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = CT.marker;
         ctx.beginPath();
         ctx.arc(x, y, 4.5 * dpr, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.font = `800 ${12 * dpr}px Manrope, sans-serif`;
-        ctx.fillStyle = '#f4f4f6';
+        ctx.fillStyle = CT.label;
         ctx.textBaseline = 'middle';
         const markerTxt =
           zoom < 5
@@ -913,7 +1095,6 @@
       ctx.globalAlpha = 1;
     }
 
-    // Monochrome Isometric Tech-Studio Grid & Rising Glass Tower
     if (gt > 0) {
       const a = clamp(gt / 0.35);
       const sc = lerp(0.22, mobile ? 0.8 : 1.25, easeOut(gt)) * dpr;
@@ -962,7 +1143,7 @@
         ctx.fillStyle = cols[2];
         poly(tp);
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,.32)';
+        ctx.strokeStyle = CT.stroke;
         ctx.lineWidth = dpr;
         ctx.stroke();
       };
@@ -973,16 +1154,16 @@
         const pw = (L - 10) / cols;
         for (let f = 0; f < floors; f++) {
           for (let c = 0; c < cols; c++) {
-            ctx.fillStyle = hash(c + idx * 7, f) > 0.42 ? '#e4e4ec' : '#1b1b22';
+            ctx.fillStyle = hash(c + idx * 7, f) > 0.42 ? CT.winLit : CT.winDim;
             ctx.fillRect(5 + c * pw + 2, f * 24 + 6, pw - 4, 13);
           }
         }
       };
 
       const podiumPaint = (L) => {
-        ctx.shadowColor = '#ffffff';
+        ctx.shadowColor = CT.signGlow;
         ctx.shadowBlur = 14 * dpr;
-        ctx.fillStyle = '#f4f4f6';
+        ctx.fillStyle = CT.signBg;
         ctx.fillRect(3, 3, L - 6, 18);
         ctx.shadowBlur = 0;
 
@@ -990,7 +1171,7 @@
         ctx.font = '800 9px Manrope, sans-serif';
         const fs = Math.min(9, (9 * (L - 14)) / Math.max(1, ctx.measureText(T).width));
         ctx.font = `800 ${fs}px Manrope, sans-serif`;
-        ctx.fillStyle = '#09090b';
+        ctx.fillStyle = CT.signText;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(T, L / 2, 12.5);
@@ -998,7 +1179,7 @@
         const n = 3;
         const w = (L - 12) / n;
         for (let i = 0; i < n; i++) {
-          ctx.fillStyle = i === 1 ? '#d4d4dc' : '#121216';
+          ctx.fillStyle = i === 1 ? CT.doorAccent : CT.winDim;
           ctx.fillRect(6 + i * w + 3, 28, w - 6, 20);
         }
       };
@@ -1016,12 +1197,12 @@
         if (i === 0 && j === 0) {
           ctx.globalAlpha = a;
           poly([G(-56, -56, 0), G(56, -56, 0), G(56, 56, 0), G(-56, 56, 0)]);
-          ctx.fillStyle = 'rgba(255,255,255,.14)';
+          ctx.fillStyle = CT.padFill;
           ctx.fill();
           if (rise > 0.02) {
-            drawIsoBox(52, 44, 0, 48 * rise, ['#353540', '#454552', '#525260'], podiumPaint);
-            drawIsoBox(44, 36, 48 * rise, 236 * rise, ['#22222a', '#2c2c36', '#383844'], towerPaint);
-            drawIsoBox(14, 12, 236 * rise, 250 * rise, ['#25252e', '#32323d', '#484856']);
+            drawIsoBox(52, 44, 0, 48 * rise, CT.podium, podiumPaint);
+            drawIsoBox(44, 36, 48 * rise, 236 * rise, CT.tower, towerPaint);
+            drawIsoBox(14, 12, 236 * rise, 250 * rise, CT.cap);
           }
           continue;
         }
@@ -1041,20 +1222,19 @@
         if (h > 0) {
           for (let k = 0; k < 4; k++) {
             const n = (k + 1) % 4;
-            ctx.fillStyle = k % 2 ? '#121217' : '#1a1a22';
+            ctx.fillStyle = k % 2 ? CT.citySideA : CT.citySideB;
             poly([bs[k], bs[n], tp[n], tp[k]]);
             ctx.fill();
           }
         }
-        ctx.fillStyle = openLot ? 'rgba(255,255,255,.06)' : '#21212a';
-        ctx.strokeStyle = 'rgba(255,255,255,.20)';
+        ctx.fillStyle = openLot ? CT.cityLot : CT.cityTop;
+        ctx.strokeStyle = CT.cityStroke;
         ctx.lineWidth = dpr;
         poly(tp);
         ctx.fill();
         ctx.stroke();
       }
 
-      // Rooftop map pin & DZ Studio callout
       const drop = easeOut(clamp((gt - 0.5) / 0.35));
       if (drop > 0) {
         const top = G(0, 0, 250 * rise);
@@ -1065,13 +1245,13 @@
           (lerp(240, 6, drop) + Math.abs(Math.sin(t * 3.2)) * 18 * clamp((gt - 0.85) / 0.1)) * dpr;
 
         ctx.globalAlpha = drop;
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = CT.pinFill;
         ctx.beginPath();
         ctx.moveTo(top[0], py);
         ctx.bezierCurveTo(top[0] - 26 * s, py - 30 * s, top[0] - 20 * s, py - 62 * s, top[0], py - 62 * s);
         ctx.bezierCurveTo(top[0] + 20 * s, py - 62 * s, top[0] + 26 * s, py - 30 * s, top[0], py);
         ctx.fill();
-        ctx.fillStyle = '#09090b';
+        ctx.fillStyle = CT.pinHole;
         ctx.beginPath();
         ctx.arc(top[0], py - 40 * s, 8 * s, 0, Math.PI * 2);
         ctx.fill();
@@ -1083,10 +1263,10 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'alphabetic';
             ctx.font = `600 ${24 * dpr}px Fraunces, Georgia, serif`;
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = CT.label;
             ctx.fillText(CFG.brandName || 'DearZohaib', top[0], pyL - 96 * s);
             ctx.font = `700 ${10.5 * dpr}px Manrope, sans-serif`;
-            ctx.fillStyle = '#d4d4dc';
+            ctx.fillStyle = CT.marker;
             ctx.fillText(LOC.towerSubtitle || 'LIAQUATPUR · REMOTE WORLDWIDE', top[0], pyL - 78 * s);
           }
 
@@ -1095,14 +1275,14 @@
           const dir = mobile ? 1 : -1;
           const ex = P[0] + dir * (mobile ? 18 : 60) * dpr;
 
-          ctx.strokeStyle = '#ffffff';
+          ctx.strokeStyle = CT.marker;
           ctx.lineWidth = 1.5 * dpr;
           ctx.beginPath();
           ctx.moveTo(P[0], P[1]);
           ctx.lineTo(ex, P[1]);
           ctx.stroke();
 
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = CT.marker;
           ctx.beginPath();
           ctx.arc(P[0], P[1], 3.5 * dpr, 0, Math.PI * 2);
           ctx.fill();
@@ -1113,7 +1293,7 @@
           ctx.fillText(LOC.studioBadge || 'DZ STUDIO', ex + dir * 8 * dpr, P[1] - (mobile ? 0 : 9 * dpr));
           if (!mobile) {
             ctx.font = `600 ${15 * dpr}px Fraunces, Georgia, serif`;
-            ctx.fillStyle = '#d4d4dc';
+            ctx.fillStyle = CT.noteSub;
             ctx.fillText(LOC.studioNote || 'Remote Worldwide', ex - 8 * dpr, P[1] + 9 * dpr);
           }
         }
@@ -1133,7 +1313,7 @@
   }
 
   /* ========================================================================
-     8. Main Render Loop
+     10. Main Render Loop
      ======================================================================== */
   function frame(now) {
     heroFrame(now);

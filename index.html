@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DearZohaib — Mobile Apps, Android Systems &amp; Digital Growth</title>
+  <meta name="description" content="Muhammad Zohaib (DearZohaib.com) — Native Android apps in Kotlin &amp; Jetpack Compose, React Native &amp; Expo builds, non-rooted Shizuku/Termux automation, and password-free social growth worldwide.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mono" data-brand-monogram aria-hidden="true">DZ</span>
+      <span data-brand-name>DearZohaib</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-glass-primary" href="#contact">Start a Project →</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO (SCROLL-PINNED 3D STAGE + SPLIT CURTAIN) ================= -->
+  <section class="hero" id="top">
+    <div class="stage">
+      <div class="hero-bg"></div>
+      <div class="floor" aria-hidden="true"></div>
+
+      <!-- Split-Curtain Monogram Reveal Doors (DZ | DZ) -->
+      <div class="curtain" id="curtain" aria-hidden="true">
+        <div class="curtain-door left" id="curtainLeft">
+          <span class="curtain-mono" data-brand-monogram>DZ</span>
+        </div>
+        <div class="curtain-seam" id="curtainSeam"></div>
+        <div class="curtain-door right" id="curtainRight">
+          <span class="curtain-mono" data-brand-monogram>DZ</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="panel is-on" data-panel="0">
+          <p class="eyebrow" data-brand-eyebrow>Muhammad Zohaib · DearZohaib.com</p>
+          <h1><span>Mobile Apps,</span><span>Android Systems &amp;</span><span><em>Digital Growth</em></span></h1>
+          <p class="lede">Building fluid native Android apps in Kotlin &amp; Jetpack Compose, cross-platform apps with React Native &amp; Expo, non-rooted Android automation, and password-free social media growth — delivered remotely worldwide.</p>
+          <div class="btns">
+            <a class="btn btn-glass-primary" data-wa-link href="https://wa.me/923220237600" target="_blank" rel="noopener">Hire Me →</a>
+            <a class="btn btn-line" href="#projects">Explore Projects</a>
+          </div>
+          <p class="tagline" data-brand-tagline>Design. Build. Grow.</p>
+        </div>
+
+        <div class="panel" data-panel="1">
+          <p class="eyebrow">Independent Builder · Remote Worldwide</p>
+          <p class="empire">Your idea, <em>engineered in glass.</em></p>
+        </div>
+
+        <div class="panel" data-panel="2">
+          <p class="count"><b>01</b>/ 04</p>
+          <h2>Native Android Engineering</h2>
+          <p class="lede">Custom Kotlin &amp; Jetpack Compose apps crafted with Liquid Glass UI, smooth morphing animations, and deep Shizuku integration.</p>
+        </div>
+
+        <div class="panel" data-panel="3">
+          <p class="count"><b>02</b>/ 04</p>
+          <h2>Cross-Platform Mobile Apps</h2>
+          <p class="lede">Fast, scalable mobile applications engineered with React Native, Expo Router, Appwrite, and Firebase.</p>
+        </div>
+
+        <div class="panel" data-panel="4">
+          <p class="count"><b>03</b>/ 04</p>
+          <h2>Non-Rooted Android Automation</h2>
+          <p class="lede">Power-user automation workflows using Shizuku, Termux, Tasker, and ADB permissions — zero root required.</p>
+        </div>
+
+        <div class="panel" data-panel="5">
+          <p class="count"><b>04</b>/ 04</p>
+          <h2>Password-Free Social Growth</h2>
+          <p class="lede">Organic follower, view, and engagement growth across Instagram, TikTok, YouTube, X, Facebook, LinkedIn, and Pinterest using only your profile link.</p>
+          <div class="chips">
+            <span>Zero Root Required</span>
+            <span>Password-Free Growth</span>
+            <span>100% Remote Worldwide</span>
+          </div>
+          <div class="btns">
+            <a class="btn btn-glass-primary" data-wa-link href="https://wa.me/923220237600" target="_blank" rel="noopener">Start a Project →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="world" id="world">
+          <div class="tilt" id="tilt">
+            <div class="shadow" id="shadow"></div>
+            <div class="pulse" id="pulse"></div>
+            <div class="rig" id="rig"></div>
+            <div class="devices" id="devices"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrollhint" id="scrollhint">Scroll to open</div>
+      <div class="hero-prog" aria-hidden="true"><i id="heroProg"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT & METRICS ================= -->
+  <section class="about" id="about">
+    <div class="marq" id="marq" aria-hidden="true">
+      Design. Build. Grow. &nbsp; Design. Build. Grow. &nbsp; Design. Build. Grow. &nbsp; Design. Build. Grow.
+    </div>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <p class="eyebrow" style="margin-bottom:14px">About DearZohaib</p>
+          <h2>One builder. Full-stack mobile, automation &amp; <em>digital growth.</em></h2>
+          <p class="body">
+            I'm Muhammad Zohaib (DearZohaib) — an independent mobile developer, non-rooted Android automation specialist, and Fiverr organic growth strategist (zohaib13a). From crafting Liquid Glass Android utilities and React Native apps to scaling social brands without ever asking for a password, I build clean, practical digital products for clients worldwide.
+          </p>
+          <div class="nots">
+            <span class="not">Root Access</span>
+            <span class="not">Account Passwords</span>
+            <span class="not">Agency Middlemen</span>
+            <small>Never needed</small>
+          </div>
+        </div>
+
+        <div class="deck metrics-4" id="deck">
+          <div class="scard">
+            <div class="viz bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div><b data-count="4" data-pad="2">04</b><span>Core Specialties</span></div>
+          </div>
+          <div class="scard">
+            <svg class="viz ring" viewBox="0 0 120 90" aria-hidden="true">
+              <circle class="tr" cx="60" cy="45" r="36" />
+              <circle class="fl" cx="60" cy="45" r="36" />
+            </svg>
+            <div><b data-count="100" data-suffix="%">100%</b><span>Remote &amp; Worldwide</span></div>
+          </div>
+          <div class="scard">
+            <svg class="viz shield" viewBox="0 0 120 90" aria-hidden="true">
+              <path class="sh-path" d="M60 12 L94 24 V48 C94 67 78 79 60 84 C42 79 26 67 26 48 V24 Z" />
+              <path class="sh-check" d="M46 47 L56 57 L75 37" />
+            </svg>
+            <div><b>Zero</b><span>Passwords or Root Needed</span></div>
+          </div>
+          <div class="scard">
+            <svg class="viz chart" viewBox="0 0 120 90" aria-hidden="true">
+              <path d="M8 76 L34 58 L54 64 L80 34 L94 40 L112 14" />
+              <circle cx="112" cy="14" r="5" />
+            </svg>
+            <div><b>Direct</b><span>Founder-Led Execution</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE 4-MODULE SERVICES STAGE ================= -->
+  <section class="course" id="services">
+    <div class="wrap">
+      <div class="grid">
+        <div class="side">
+          <p class="eyebrow">Services &amp; Capabilities</p>
+          <h2>What I <em>engineer</em></h2>
+          <div class="stagebox" id="stagebox" aria-hidden="true">
+            <!-- Scene 1: Native Android Liquid Glass Volume Pill Morphing into Sliders -->
+            <svg class="cscene on" viewBox="0 0 400 260">
+              <rect x="0" y="0" width="400" height="260" fill="none" />
+              <!-- Dark Phone Frame -->
+              <rect x="44" y="20" width="142" height="220" rx="24" fill="#121216" stroke="rgba(255,255,255,.22)" stroke-width="1.8" />
+              <rect x="97" y="29" width="36" height="5" rx="2.5" fill="rgba(255,255,255,.22)" />
+              <!-- Subtle phone grid lines -->
+              <rect x="58" y="48" width="52" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+              <rect x="118" y="48" width="54" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" />
+              <rect x="58" y="102" width="114" height="26" rx="8" fill="rgba(255,255,255,.04)" />
+              <!-- Frosted Liquid Glass Morphing Pill -> Expanded Channel Mixer -->
+              <g class="m1-pill s-box">
+                <rect x="64" y="138" width="102" height="86" rx="18" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.45)" stroke-width="1.4" />
+                <text x="115" y="153" text-anchor="middle" style="font-size:7px;fill:#fff;opacity:.9">LIQUID GLASS MIXER</text>
+                <!-- Media slider -->
+                <text x="74" y="170" style="font-size:6.5px;fill:rgba(244,244,246,.75)">MEDIA</text>
+                <rect x="74" y="174" width="82" height="6" rx="3" fill="rgba(255,255,255,.14)" />
+                <rect class="m1-bar b1" x="74" y="174" width="62" height="6" rx="3" fill="#f4f4f6" />
+                <!-- Call slider -->
+                <text x="74" y="191" style="font-size:6.5px;fill:rgba(244,244,246,.75)">CALL</text>
+                <rect x="74" y="195" width="82" height="6" rx="3" fill="rgba(255,255,255,.14)" />
+                <rect class="m1-bar b2" x="74" y="195" width="48" height="6" rx="3" fill="#d4d4dc" />
+                <!-- Ring slider -->
+                <text x="74" y="212" style="font-size:6.5px;fill:rgba(244,244,246,.75)">RING</text>
+                <rect x="74" y="216" width="82" height="5" rx="2.5" fill="rgba(255,255,255,.14)" />
+                <rect class="m1-bar b3" x="74" y="216" width="70" height="5" rx="2.5" fill="#ffffff" />
+              </g>
+              <!-- Right side stack badges & spec readout -->
+              <g transform="translate(208,42)">
+                <text x="0" y="14" style="font-size:8px;fill:rgba(244,244,246,.55)">NATIVE STACK</text>
+                <rect class="m1-chip c1" x="0" y="26" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
+                <circle cx="18" cy="42" r="4" fill="#fff" />
+                <text x="30" y="45" style="font-size:8.5px;fill:#fff">KOTLIN</text>
+
+                <rect class="m1-chip c2" x="0" y="68" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
+                <circle cx="18" cy="84" r="4" fill="#d4d4dc" />
+                <text x="30" y="87" style="font-size:8.5px;fill:#fff">JETPACK COMPOSE</text>
+
+                <rect class="m1-chip c3" x="0" y="110" width="146" height="32" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.28)" />
+                <circle cx="18" cy="126" r="4" fill="#a1a1aa" />
+                <text x="30" y="129" style="font-size:8.5px;fill:#fff">SHIZUKU API</text>
+
+                <text x="0" y="172" style="font-size:7.5px;fill:rgba(244,244,246,.5)">120HZ MORPHING UI</text>
+              </g>
+            </svg>
+
+            <!-- Scene 2: Dual Synchronized Mobile Screens + Expo / Appwrite / Firebase Hub -->
+            <svg class="cscene" viewBox="0 0 400 260">
+              <!-- Sync connection tracks -->
+              <path class="s-ln" d="M108 118 H156 M244 118 H292" />
+              <path class="s-ln" d="M108 148 H156 M244 148 H292" />
+              <!-- Left Device (Android) -->
+              <rect x="28" y="48" width="80" height="154" rx="16" fill="#131318" stroke="rgba(255,255,255,.32)" stroke-width="1.6" />
+              <rect x="40" y="68" width="56" height="22" rx="6" fill="rgba(255,255,255,.10)" />
+              <rect x="40" y="98" width="56" height="14" rx="4" fill="rgba(255,255,255,.07)" />
+              <rect x="40" y="120" width="56" height="34" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" />
+              <rect x="40" y="162" width="38" height="10" rx="5" fill="#f4f4f6" />
+              <text x="68" y="222" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.7)">ANDROID</text>
+
+              <!-- Right Device (iOS) -->
+              <rect x="292" y="48" width="80" height="154" rx="16" fill="#131318" stroke="rgba(255,255,255,.32)" stroke-width="1.6" />
+              <rect x="304" y="68" width="56" height="22" rx="6" fill="rgba(255,255,255,.10)" />
+              <rect x="304" y="98" width="56" height="14" rx="4" fill="rgba(255,255,255,.07)" />
+              <rect x="304" y="120" width="56" height="34" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)" />
+              <rect x="304" y="162" width="38" height="10" rx="5" fill="#f4f4f6" />
+              <text x="332" y="222" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.7)">iOS</text>
+
+              <!-- Central Backend Hub -->
+              <g class="m2-hub s-box">
+                <rect x="152" y="76" width="96" height="114" rx="18" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.45)" stroke-width="1.5" />
+                <text x="200" y="102" text-anchor="middle" style="font-size:8px;fill:#fff">EXPO ROUTER</text>
+                <line x1="168" y1="114" x2="232" y2="114" stroke="rgba(255,255,255,.18)" />
+                <text x="200" y="135" text-anchor="middle" style="font-size:8px;fill:#e4e4ec">APPWRITE</text>
+                <line x1="168" y1="147" x2="232" y2="147" stroke="rgba(255,255,255,.18)" />
+                <text x="200" y="168" text-anchor="middle" style="font-size:8px;fill:#d4d4dc">FIREBASE</text>
+              </g>
+
+              <!-- Animated Sync Data Packets -->
+              <circle class="m2-pkt p1" cx="108" cy="118" r="4.5" fill="#ffffff" />
+              <circle class="m2-pkt p2" cx="244" cy="118" r="4.5" fill="#ffffff" />
+              <circle class="m2-pkt p3" cx="292" cy="148" r="4.5" fill="#d4d4dc" />
+              <circle class="m2-pkt p4" cx="156" cy="148" r="4.5" fill="#d4d4dc" />
+
+              <text x="200" y="34" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.6)">REAL-TIME CROSS-PLATFORM SYNC</text>
+              <text x="200" y="244" text-anchor="middle" style="font-size:8px;fill:rgba(244,244,246,.5)">REACT NATIVE · ONE CODEBASE</text>
+            </svg>
+
+            <!-- Scene 3: Non-Rooted Android Automation Command Flow -->
+            <svg class="cscene" viewBox="0 0 400 260">
+              <!-- Top Non-Rooted Lock Badge -->
+              <rect x="132" y="20" width="136" height="26" rx="13" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.35)" />
+              <rect x="148" y="31" width="9" height="7" rx="1.5" fill="#fff" />
+              <path d="M150 31v-2.5a2.5 2.5 0 0 1 5 0V31" fill="none" stroke="#fff" stroke-width="1.4" />
+              <text x="207" y="36.5" text-anchor="middle" style="font-size:8px;fill:#fff">NON-ROOTED · SAFE</text>
+
+              <!-- Pipeline connectors -->
+              <line class="s-ln" x1="86" y1="126" x2="314" y2="126" />
+              <circle class="m3-pulse" cx="62" cy="126" r="5" fill="#ffffff" />
+
+              <!-- Node 1: TRIGGER -->
+              <g class="m3-node n1">
+                <rect x="20" y="96" width="76" height="60" rx="12" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.3)" />
+                <text x="58" y="123" text-anchor="middle" style="font-size:8px;fill:#fff">TRIGGER</text>
+                <text x="58" y="138" text-anchor="middle" style="font-size:6.5px;fill:rgba(244,244,246,.6)">EVENT</text>
+              </g>
+              <!-- Node 2: SHIZUKU / ADB -->
+              <g class="m3-node n2">
+                <rect x="114" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" />
+                <text x="153" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">SHIZUKU</text>
+                <text x="153" y="138" text-anchor="middle" style="font-size:6.8px;fill:rgba(244,244,246,.65)">ADB SHELL</text>
+              </g>
+              <!-- Node 3: TERMUX / TASKER -->
+              <g class="m3-node n3">
+                <rect x="208" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" />
+                <text x="247" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">TERMUX</text>
+                <text x="247" y="138" text-anchor="middle" style="font-size:6.8px;fill:rgba(244,244,246,.65)">TASKER</text>
+              </g>
+              <!-- Node 4: EXECUTED -->
+              <g class="m3-node n4">
+                <rect x="302" y="96" width="78" height="60" rx="12" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.65)" />
+                <text x="341" y="122" text-anchor="middle" style="font-size:7.8px;fill:#fff">EXECUTED</text>
+                <text x="341" y="138" text-anchor="middle" style="font-size:6.8px;fill:#e4e4ec">0ms DELAY</text>
+              </g>
+
+              <!-- Terminal status strip -->
+              <rect x="36" y="184" width="328" height="44" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.15)" />
+              <circle cx="54" cy="206" r="4" fill="#f4f4f6" class="m3-dot" />
+              <text x="68" y="209" style="font-size:7.8px;fill:rgba(244,244,246,.8)">$ rish -c &quot;automation.dispatch --no-root --verified&quot;</text>
+            </svg>
+
+            <!-- Scene 4: Password-Free Social Growth Funnel + IG / TT / YT / X Counters -->
+            <svg class="cscene" viewBox="0 0 400 260">
+              <!-- Top 3-step funnel pills -->
+              <g class="m4-step st1">
+                <rect x="18" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.38)" />
+                <text x="74" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">PROFILE LINK ONLY</text>
+              </g>
+              <line class="s-ln" x1="130" y1="42" x2="144" y2="42" />
+              <g class="m4-step st2">
+                <rect x="144" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.38)" />
+                <text x="200" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">NO LOGIN NEEDED</text>
+              </g>
+              <line class="s-ln" x1="256" y1="42" x2="270" y2="42" />
+              <g class="m4-step st3">
+                <rect x="270" y="26" width="112" height="32" rx="16" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.65)" />
+                <text x="326" y="45" text-anchor="middle" style="font-size:7.2px;fill:#fff">ORGANIC REACH</text>
+              </g>
+
+              <!-- Rising Platform Bars (IG, TT, YT, X) -->
+              <line class="s-ln" x1="32" y1="212" x2="368" y2="212" />
+
+              <g transform="translate(52,84)">
+                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
+                <rect class="m4-col c1" x="10" y="34" width="34" height="94" rx="6" fill="rgba(255,255,255,.85)" />
+                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+24K</text>
+                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">IG</text>
+              </g>
+
+              <g transform="translate(132,84)">
+                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
+                <rect class="m4-col c2" x="10" y="24" width="34" height="104" rx="6" fill="rgba(255,255,255,.95)" />
+                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+85K</text>
+                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">TT</text>
+              </g>
+
+              <g transform="translate(212,84)">
+                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
+                <rect class="m4-col c3" x="10" y="42" width="34" height="86" rx="6" fill="rgba(255,255,255,.78)" />
+                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+40K</text>
+                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">YT</text>
+              </g>
+
+              <g transform="translate(292,84)">
+                <rect x="0" y="0" width="54" height="128" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" />
+                <rect class="m4-col c4" x="10" y="52" width="34" height="76" rx="6" fill="rgba(255,255,255,.68)" />
+                <text x="27" y="20" text-anchor="middle" style="font-size:8px;fill:#fff">+18K</text>
+                <text x="27" y="146" text-anchor="middle" style="font-size:8.5px;fill:rgba(244,244,246,.8)">X</text>
+              </g>
+
+              <text x="200" y="248" text-anchor="middle" style="font-size:7.5px;fill:rgba(244,244,246,.5)">FIVERR · ZOHAIB13A · ZERO PASSWORDS EVER</text>
+            </svg>
+          </div>
+          <p class="sign"><b id="signText">Liquid Glass Android UI &amp; Shizuku</b><span id="signStep">Service 01 of 04</span></p>
+          <p class="hint">Hover or tap a service to play its interactive preview.</p>
+        </div>
+
+        <ol class="mods" id="mods">
+          <span class="route" aria-hidden="true"><i id="routeFill"></i></span>
+          <li class="mod is-active" tabindex="0">
+            <span class="step">Native</span>
+            <div class="num">01</div>
+            <h3>Native Android Apps (Kotlin &amp; Jetpack Compose)</h3>
+            <p>High-craft Android utilities and system apps featuring Liquid Glass interfaces, morphing pill animations, and Shizuku integration — including VolumeMixBar, MyPhone, MyMusic, TermuxBar, AppLens, and HaloSearch.</p>
+          </li>
+          <li class="mod" tabindex="0">
+            <span class="step">Cross-Platform</span>
+            <div class="num">02</div>
+            <h3>React Native &amp; Expo Apps</h3>
+            <p>End-to-end mobile applications engineered with React Native, Expo Router, Appwrite, and Firebase — powering real-world builds like KinSync (coparent-hub) and Asaan Loan App.</p>
+          </li>
+          <li class="mod" tabindex="0">
+            <span class="step">Automate</span>
+            <div class="num">03</div>
+            <h3>Non-Rooted Android Workflows</h3>
+            <p>Smart device automation, custom triggers, and ADB-level control built with Shizuku, Termux, Tasker, and AutoInput — completely non-rooted and safe.</p>
+          </li>
+          <li class="mod" tabindex="0">
+            <span class="step">Grow</span>
+            <div class="num">04</div>
+            <h3>Organic Social Media Marketing</h3>
+            <p>Multi-platform follower, subscriber, view, and engagement growth across Instagram, TikTok, YouTube, X, Facebook, LinkedIn, and Pinterest via Fiverr (zohaib13a) — strictly password-free, profile link only.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIDE THE STUDIO · ALL PROJECTS & REPOSITORIES ================= -->
+  <section class="room" id="projects">
+    <div class="wrap">
+      <div class="studio-layout">
+        <div class="studio-intro">
+          <p class="eyebrow">Inside the Studio · All Projects &amp; Repositories</p>
+          <h2>Crafted in code.<br><em>Built for real use.</em></h2>
+          <p>No bloated agencies or handoffs. Every Android app, cross-platform build, automation script, and growth campaign is engineered directly by me — alongside running my own tech storefront, <a class="inline-link" data-storefront-link href="https://premiumphones.pk" target="_blank" rel="noopener">PremiumPhones.pk</a>.</p>
+          <ul class="ticks">
+            <li>Liquid Glass &amp; monochrome dark-mode UI craftsmanship</li>
+            <li>All repositories synced from <a class="inline-link" data-github-link href="https://github.com/Zohaib-13a" target="_blank" rel="noopener">github.com/Zohaib-13a</a></li>
+            <li>Direct communication on WhatsApp (+92 322 0237600) &amp; Fiverr (zohaib13a)</li>
+          </ul>
+          <div class="btns">
+            <a class="btn btn-glass-primary" data-github-link href="https://github.com/Zohaib-13a" target="_blank" rel="noopener">Explore GitHub Profile →</a>
+            <a class="btn btn-line" data-storefront-link href="https://premiumphones.pk" target="_blank" rel="noopener">PremiumPhones.pk</a>
+          </div>
+        </div>
+
+        <div class="studio-board" id="studioBoard">
+          <!-- Frosted Glass Whiteboard / Terminal Header -->
+          <div class="studio-header">
+            <div class="studio-live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>LIVE</span>
+            </div>
+            <p class="studio-manifesto" id="studioManifesto">Clean code. Liquid glass. Real growth.</p>
+          </div>
+
+          <!-- Morphing Glass Category Filter Pills -->
+          <div class="studio-filters" id="studioFilters" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-pill" type="button" data-filter="android" role="tab" aria-selected="false">Android / Kotlin</button>
+            <button class="filter-pill" type="button" data-filter="react-native" role="tab" aria-selected="false">React Native</button>
+            <button class="filter-pill" type="button" data-filter="ventures" role="tab" aria-selected="false">Tools &amp; Ventures</button>
+          </div>
+
+          <!-- Dynamic Frosted-Glass Repositories & Projects Grid -->
+          <div class="repo-grid" id="repoGrid" aria-live="polite"></div>
+
+          <!-- Bottom Live Status Bar -->
+          <div class="studio-footer">
+            <p class="studio-status" id="studioStatus">11 Active Projects &amp; Repos · Open for Select Client Work</p>
+            <a class="studio-gh-btn" data-github-link href="https://github.com/Zohaib-13a" target="_blank" rel="noopener">Explore GitHub Profile →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3D GLOBE / LOCATION TELEMETRY ================= -->
+  <section class="earth" id="location">
+    <div class="stage">
+      <canvas id="globe" aria-hidden="true"></canvas>
+      <p class="earth-top eyebrow" id="earthTopLabel">Based in Pakistan · Serving Clients Globally</p>
+      <div class="earth-copy" id="earthCopy">
+        <p class="eyebrow" id="locEyebrow">Based in Pakistan · Serving Clients Globally</p>
+        <h2 id="locTitle">Liaquatpur, <em>Punjab</em></h2>
+        <p class="fl" id="locSubLabel">Liaquatpur, Punjab, Pakistan · Remote Worldwide</p>
+        <address id="locSubtitle">Operating remotely for clients across the US, UK, UAE, Europe &amp; Pakistan</address>
+        <div class="btns">
+          <a class="btn btn-glass-primary" href="#contact">Work With Me →</a>
+        </div>
+      </div>
+      <div class="earth-hud" aria-hidden="true">
+        <span>Altitude<b id="alt">12,000 km</b></span>
+        <span>Position<b id="locCoords">28.9394° N, 70.9487° E</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="enroll" id="contact">
+    <div class="wrap">
+      <div class="card">
+        <div>
+          <p class="eyebrow">Direct Contact</p>
+          <h2>Let's build or grow your <em>next project.</em></h2>
+          <p>Message me directly on WhatsApp, order safely through Fiverr (zohaib13a), explore my code on GitHub, or send an email.</p>
+        </div>
+        <div class="wa-side">
+          <div class="chat" aria-hidden="true"><span id="typed"></span><i class="caret"></i></div>
+          <a class="wa" id="wa" href="https://wa.me/923220237600" target="_blank" rel="noopener">
+            <span class="wa-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+                <circle cx="8.5" cy="12" r=".6" fill="currentColor" />
+                <circle cx="12" cy="12" r=".6" fill="currentColor" />
+                <circle cx="15.5" cy="12" r=".6" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="wa-tx">
+              <b>Message on WhatsApp</b>
+              <small id="waPhoneDisplay">+92 322 0237600</small>
+            </span>
+            <span class="wa-go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5 Direct Action Cards -->
+      <div class="action-grid" id="actionGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="about-f">
+        <a class="brand" href="#top">
+          <span class="mono" data-brand-monogram aria-hidden="true">DZ</span>
+          <span data-brand-name>DearZohaib</span>
+        </a>
+        <p class="tagline" style="margin-top:16px" data-brand-tagline>Design. Build. Grow.</p>
+        <p>Personal developer studio &amp; digital growth practice by Muhammad Zohaib — crafting native Android apps, React Native products, non-rooted automation, and organic brand reach.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a data-github-link href="https://github.com/Zohaib-13a" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a data-fiverr-link href="https://www.fiverr.com/zohaib13a" target="_blank" rel="noopener">Fiverr</a></li>
+          <li><a data-storefront-link href="https://premiumphones.pk" target="_blank" rel="noopener">PremiumPhones.pk</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Direct Channels</h4>
+        <ul>
+          <li><a id="footerTelLink" href="tel:+923220237600">+92 322 0237600</a></li>
+          <li><a id="footerEmailLink" href="mailto:M.zohaibmughal13a@gmail.com">M.zohaibmughal13a@gmail.com</a></li>
+          <li><a data-wa-link href="https://wa.me/923220237600" target="_blank" rel="noopener">WhatsApp Direct →</a></li>
+          <li><a data-fiverr-link href="https://www.fiverr.com/zohaib13a" target="_blank" rel="noopener">Fiverr · zohaib13a →</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy" id="copyrightLine">© 2026 Muhammad Zohaib · DearZohaib.com. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

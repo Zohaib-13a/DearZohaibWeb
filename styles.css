@@ -202,7 +202,10 @@ html[data-palette="crimson-velvet"][data-mode="light"] {
 }
 
 /* ==================== BASE TYPOGRAPHY & TRANSITIONS ==================== */
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
@@ -234,12 +237,68 @@ h1 em, h2 em {
 p { margin: 0; }
 a { color: inherit; }
 
+a,
+button,
+[role="button"],
+[role="tab"],
+[tabindex] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn,
+.icon-pill,
+.palette-pill,
+.mode-btn,
+.pal-card,
+.tp-close,
+.svc-tab,
+.filter-pill,
+.repo-cta,
+.studio-gh-btn,
+.wa,
+.action-card,
+.nav nav a,
+.mobile-drawer a,
+.brand {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+[tabindex]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 999px;
+}
+
+/* Tactile Liquid Glass :active Press Feedback (replaces native tap flash) */
+.btn:active,
+.icon-pill:active,
+.palette-pill:active,
+.mode-btn:active,
+.tp-close:active,
+.svc-tab:active,
+.filter-pill:active,
+.repo-cta:active,
+.studio-gh-btn:active,
+.wa:active {
+  transform: scale(.96);
+  transition-duration: .1s;
+}
+
+.pal-card:active,
+.action-card:active,
+.mod:active {
+  transform: scale(.985);
+  border-color: var(--accent);
+  transition-duration: .1s;
 }
 
 .wrap {
